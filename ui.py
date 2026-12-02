@@ -9,6 +9,10 @@ import streamlit as st
 SAMPLE_PATH = "samples/coffee_shop_sales.csv"
 SAMPLE_NAME = "coffee_shop_sales.csv"
 
+# Credit shown at the top of the page and next to the chat header.
+AUTHOR_NAME = "Zabih Buda"
+AUTHOR_URL = "https://www.linkedin.com/in/zabih-ai/"  # LinkedIn profile URL; leave empty to show the name without a link
+
 AVATARS = {"user": "🙂", "assistant": "✨"}
 
 # Shown as one-click questions once the sample is loaded.
@@ -59,6 +63,15 @@ CSS = """
   font-size: .82rem; font-weight: 600; letter-spacing: .02em;
   border: 1px solid rgba(108,76,241,.20);
 }
+a.fc-pill, a.fc-credit { text-decoration: none; }
+a.fc-pill:hover { background: rgba(108,76,241,.16); }
+.fc-in {
+  display: inline-grid; place-items: center; width: 16px; height: 16px; margin-left: .35rem;
+  border-radius: 3px; background: #0A66C2; color: #fff; font-size: .62rem; font-weight: 800;
+  vertical-align: -2px;
+}
+.fc-credit { margin-left: auto; font-size: .85rem; color: var(--fc-muted); }
+a.fc-credit:hover { color: var(--fc-accent); }
 .fc-hero h1 {
   font-size: clamp(2.2rem, 5.5vw, 3.6rem); line-height: 1.08;
   font-weight: 800; letter-spacing: -.03em; color: var(--fc-ink);
@@ -187,7 +200,7 @@ def hero(free_questions: int):
         for icon, title, body, eg in FEATURES)
     st.markdown(f"""
 <div class="fc-hero">
-  <span class="fc-pill">✨ Powered by Claude</span>
+  {credit("fc-pill", "👋 Built by ")}
   <h1>Ask your files <span class="fc-grad">anything</span>.</h1>
   <p class="fc-sub">Drop in a spreadsheet, PDF or image and get clear answers, real
   calculations and charts in seconds, with sources you can check.</p>
@@ -205,9 +218,19 @@ def hero(free_questions: int):
 """, unsafe_allow_html=True)
 
 
+def credit(css_class: str, prefix: str) -> str:
+    """'Built by <name>' as a LinkedIn link, or plain text if no URL is set."""
+    text = f"{prefix}<b>{AUTHOR_NAME}</b>"
+    if not AUTHOR_URL:
+        return f'<span class="{css_class}">{text}</span>'
+    return (f'<a class="{css_class}" href="{AUTHOR_URL}" target="_blank" '
+            f'rel="noopener">{text}<span class="fc-in">in</span></a>')
+
+
 def mini_header():
     st.markdown('<div class="fc-mini"><span class="fc-logo">💬</span>'
-                '<b>Chat with your files</b></div>', unsafe_allow_html=True)
+                '<b>Chat with your files</b>' + credit("fc-credit", "Built by ") + '</div>',
+                unsafe_allow_html=True)
 
 
 def prompt_buttons(prompts, key_prefix: str):
