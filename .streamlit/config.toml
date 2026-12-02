@@ -12,3 +12,12 @@ gatherUsageStats = false
 # Hide developer menu items from public visitors.
 toolbarMode = "viewer"
 showErrorDetails = false
+
+[theme]
+# Brand colors. Custom CSS in ui.py builds on these.
+base = "light"
+primaryColor = "#6C4CF1"
+backgroundColor = "#FCFBFF"
+secondaryBackgroundColor = "#F3F0FF"
+textColor = "#1E1B2E"
+font = "sans serif"

@@ -14,10 +14,12 @@ import anthropic
 import streamlit as st
 
 import settings
+import ui
 from agent import format_answer, run_turn
 from file_handlers import AUDIO_EXTS, SUPPORTED, kind_of, to_blocks
 
-st.set_page_config(page_title="Chat with your files", page_icon="📂", layout="wide")
+st.set_page_config(page_title="Chat with your files · Ask your files anything",
+                   page_icon="💬", layout="wide", initial_sidebar_state="auto")
 
 
 # ---------------------------------------------------------------- clients
@@ -165,9 +167,41 @@ def allowed_types():
     return [e.lstrip(".") for e in exts]
 
 
+def add_file(client, name: str, data: bytes, size: int):
+    """Check one file against the limits and queue it for the next question."""
+    ss = st.session_state
+    if name in ss.loaded:
+        return
+    if len(ss.loaded) >= settings.MAX_FILES:
+        st.sidebar.warning(f"Skipped {name}: the limit is {settings.MAX_FILES} files. "
+                           "Click Start over to use different files.")
+        ss.loaded[name] = "skipped"
+        return
+    if size > settings.MAX_FILE_MB * 1024 * 1024:
+        st.sidebar.warning(f"Skipped {name}: larger than {settings.MAX_FILE_MB} MB.")
+        ss.loaded[name] = "too large"
+        return
+    if kind_of(name) == "audio" and not settings.ALLOW_AUDIO:
+        ss.loaded[name] = "audio not available here"
+        return
+    with st.sidebar.status(f"Preparing {name}…"):
+        try:
+            kind, blocks = to_blocks(client, name, data)
+        except Exception as e:  # show the problem, keep the app running
+            st.sidebar.error(f"{name}: {e}")
+            ss.loaded[name] = "error"
+            return
+    ss.loaded[name] = kind
+    ss.pending.extend(blocks)
+    ss.file_ids.extend(file_ids_in(blocks))
+
+
+KIND_ICONS = {"table": "📊", "text": "📝", "pdf": "📄", "image": "🖼️", "audio": "🎧"}
+
+
 def sidebar(client):
     ss = st.session_state
-    st.sidebar.header("Your files")
+    st.sidebar.markdown("### 📁 Your files")
     if client is None:
         st.sidebar.info("Paste an Anthropic API key above to start.")
         return
@@ -180,33 +214,12 @@ def sidebar(client):
         key=f"uploader_{ss.get('uploader_round', 0)}",
     )
     for f in uploads or []:
-        if f.name in ss.loaded:
-            continue
-        if len(ss.loaded) >= settings.MAX_FILES:
-            st.sidebar.warning(f"Skipped {f.name}: the limit is {settings.MAX_FILES} files. "
-                               "Click Start over to use different files.")
-            ss.loaded[f.name] = "skipped"
-            continue
-        if f.size > settings.MAX_FILE_MB * 1024 * 1024:
-            st.sidebar.warning(f"Skipped {f.name}: larger than {settings.MAX_FILE_MB} MB.")
-            ss.loaded[f.name] = "too large"
-            continue
-        if kind_of(f.name) == "audio" and not settings.ALLOW_AUDIO:
-            ss.loaded[f.name] = "audio not available here"
-            continue
-        with st.sidebar.status(f"Preparing {f.name}…"):
-            try:
-                kind, blocks = to_blocks(client, f.name, f.getvalue())
-            except Exception as e:  # show the problem, keep the app running
-                st.sidebar.error(f"{f.name}: {e}")
-                ss.loaded[f.name] = "error"
-                continue
-        ss.loaded[f.name] = kind
-        ss.pending.extend(blocks)
-        ss.file_ids.extend(file_ids_in(blocks))
+        add_file(client, f.name, f.getvalue(), f.size)
     for name, kind in ss.loaded.items():
-        st.sidebar.write(f"• {name} ({kind})")
-    if st.sidebar.button("Start over"):
+        icon = KIND_ICONS.get(kind, "⚠️")
+        st.sidebar.markdown(f"{icon} **{name}** <span style='color:#8A84A3'>· {kind}</span>",
+                            unsafe_allow_html=True)
+    if (ss.loaded or ss.chat) and st.sidebar.button("↺ Start over", use_container_width=True):
         reset_chat(client)
         st.rerun()
     if settings.PUBLIC_MODE:
@@ -284,14 +297,39 @@ def main():
     if client is not None and (ss.loaded or ss.messages):
         ss.chat_owner = who
 
+    ui.inject_css()
     sidebar(client)
 
-    st.title("Chat with your files")
-    if settings.PUBLIC_MODE and not ss.chat:
-        st.markdown("Upload spreadsheets, documents or images in the sidebar, then ask "
-                    "questions about them. Answers come from Claude and cite your files.")
+    # Read the question first (the input box is pinned to the bottom wherever
+    # it's called) so the landing page can step aside as soon as one arrives.
+    typed = st.chat_input("Ask about your files…", max_chars=settings.MAX_QUESTION_CHARS,
+                          disabled=client is None)
+    question = typed or ss.pop("queued", None)
+
+    if not ss.chat and not question:
+        ui.hero(settings.FREE_QUESTIONS_PER_SESSION if who == "owner" else 0)
+        if client is not None and not ss.loaded:
+            st.markdown('<div class="fc-section">No file handy? Try it on a sample '
+                        'coffee shop sales sheet.</div>', unsafe_allow_html=True)
+            _, mid, _ = st.columns([1, 1, 1])
+            if mid.button("☕ Try it with sample data", type="primary",
+                          use_container_width=True):
+                with open(ui.SAMPLE_PATH, "rb") as fh:
+                    data = fh.read()
+                add_file(client, ui.SAMPLE_NAME, data, len(data))
+                st.rerun()
+        elif client is not None:
+            st.markdown('<div class="fc-section">Try asking</div>', unsafe_allow_html=True)
+            prompts = (ui.SAMPLE_PROMPTS if ui.SAMPLE_NAME in ss.loaded
+                       else ui.GENERIC_PROMPTS)
+            clicked = ui.prompt_buttons(prompts, "suggest")
+            if clicked:
+                ss.queued = clicked
+                st.rerun()
+    else:
+        ui.mini_header()
     for role, text, images, sources in ss.chat:
-        with st.chat_message(role):
+        with st.chat_message(role, avatar=ui.AVATARS[role]):
             st.markdown(text)
             for img in images:
                 st.image(img)
@@ -302,7 +340,6 @@ def main():
         return
     quota_note(who)
 
-    question = st.chat_input("Ask about your files…", max_chars=settings.MAX_QUESTION_CHARS)
     if not question:
         return
     blocked = check_quota(who)
@@ -311,7 +348,7 @@ def main():
         return
     ss.chat_owner = who
 
-    with st.chat_message("user"):
+    with st.chat_message("user", avatar=ui.AVATARS["user"]):
         st.markdown(question)
     ss.chat.append(("user", question, [], []))
     # Newly uploaded files ride along with this question, once.
@@ -320,7 +357,7 @@ def main():
                         "content": ss.pending + [{"type": "text", "text": question}]})
     sent_pending, ss.pending = ss.pending, []
 
-    with st.chat_message("assistant"):
+    with st.chat_message("assistant", avatar=ui.AVATARS["assistant"]):
         status = st.empty()
         box = st.empty()
         parts = []

@@ -1,0 +1,1063 @@
+order_id,date,weekday,product,quantity,unit_price,total,payment
+1000,2026-01-01,Thursday,Cappuccino,2,4.2,8.4,Card
+1001,2026-01-01,Thursday,Latte,2,4.5,9.0,Card
+1002,2026-01-01,Thursday,Espresso,2,3.0,6.0,Card
+1003,2026-01-01,Thursday,Croissant,1,3.5,3.5,Card
+1004,2026-01-01,Thursday,Latte,2,4.5,9.0,Mobile
+1005,2026-01-02,Friday,Cappuccino,1,4.2,4.2,Mobile
+1006,2026-01-02,Friday,Latte,2,4.5,9.0,Card
+1007,2026-01-02,Friday,Cappuccino,3,4.2,12.6,Card
+1008,2026-01-03,Saturday,Croissant,2,3.5,7.0,Card
+1009,2026-01-03,Saturday,Cappuccino,1,4.2,4.2,Card
+1010,2026-01-03,Saturday,Espresso,2,3.0,6.0,Card
+1011,2026-01-03,Saturday,Croissant,1,3.5,3.5,Cash
+1012,2026-01-03,Saturday,Croissant,3,3.5,10.5,Card
+1013,2026-01-03,Saturday,Latte,2,4.5,9.0,Card
+1014,2026-01-03,Saturday,Espresso,1,3.0,3.0,Card
+1015,2026-01-03,Saturday,Croissant,1,3.5,3.5,Card
+1016,2026-01-03,Saturday,Cold Brew,3,4.8,14.4,Mobile
+1017,2026-01-03,Saturday,Espresso,2,3.0,6.0,Mobile
+1018,2026-01-04,Sunday,Espresso,1,3.0,3.0,Card
+1019,2026-01-04,Sunday,Blueberry Muffin,1,3.2,3.2,Card
+1020,2026-01-04,Sunday,Croissant,1,3.5,3.5,Mobile
+1021,2026-01-04,Sunday,Espresso,3,3.0,9.0,Mobile
+1022,2026-01-04,Sunday,Espresso,2,3.0,6.0,Card
+1023,2026-01-04,Sunday,Latte,2,4.5,9.0,Mobile
+1024,2026-01-04,Sunday,Cappuccino,1,4.2,4.2,Card
+1025,2026-01-04,Sunday,Cold Brew,2,4.8,9.6,Card
+1026,2026-01-05,Monday,Croissant,2,3.5,7.0,Cash
+1027,2026-01-05,Monday,Espresso,3,3.0,9.0,Cash
+1028,2026-01-05,Monday,Croissant,2,3.5,7.0,Mobile
+1029,2026-01-06,Tuesday,Latte,1,4.5,4.5,Mobile
+1030,2026-01-06,Tuesday,Blueberry Muffin,3,3.2,9.6,Card
+1031,2026-01-06,Tuesday,Latte,3,4.5,13.5,Cash
+1032,2026-01-07,Wednesday,Blueberry Muffin,2,3.2,6.4,Cash
+1033,2026-01-07,Wednesday,Blueberry Muffin,2,3.2,6.4,Cash
+1034,2026-01-07,Wednesday,Latte,2,4.5,9.0,Cash
+1035,2026-01-07,Wednesday,Cappuccino,2,4.2,8.4,Card
+1036,2026-01-07,Wednesday,Cold Brew,1,4.8,4.8,Card
+1037,2026-01-07,Wednesday,Espresso,1,3.0,3.0,Card
+1038,2026-01-07,Wednesday,Cold Brew,2,4.8,9.6,Mobile
+1039,2026-01-08,Thursday,Cappuccino,2,4.2,8.4,Mobile
+1040,2026-01-08,Thursday,Croissant,1,3.5,3.5,Card
+1041,2026-01-08,Thursday,Cold Brew,2,4.8,9.6,Cash
+1042,2026-01-09,Friday,Espresso,3,3.0,9.0,Mobile
+1043,2026-01-09,Friday,Cappuccino,1,4.2,4.2,Card
+1044,2026-01-09,Friday,Cappuccino,1,4.2,4.2,Card
+1045,2026-01-09,Friday,Blueberry Muffin,1,3.2,3.2,Card
+1046,2026-01-09,Friday,Cold Brew,2,4.8,9.6,Card
+1047,2026-01-09,Friday,Espresso,1,3.0,3.0,Card
+1048,2026-01-10,Saturday,Cold Brew,2,4.8,9.6,Cash
+1049,2026-01-10,Saturday,Croissant,2,3.5,7.0,Cash
+1050,2026-01-10,Saturday,Cappuccino,3,4.2,12.6,Card
+1051,2026-01-10,Saturday,Cold Brew,3,4.8,14.4,Mobile
+1052,2026-01-10,Saturday,Cold Brew,2,4.8,9.6,Mobile
+1053,2026-01-10,Saturday,Latte,2,4.5,9.0,Mobile
+1054,2026-01-10,Saturday,Latte,1,4.5,4.5,Card
+1055,2026-01-11,Sunday,Cold Brew,1,4.8,4.8,Card
+1056,2026-01-11,Sunday,Espresso,2,3.0,6.0,Card
+1057,2026-01-11,Sunday,Latte,1,4.5,4.5,Card
+1058,2026-01-11,Sunday,Croissant,1,3.5,3.5,Cash
+1059,2026-01-11,Sunday,Croissant,1,3.5,3.5,Card
+1060,2026-01-11,Sunday,Cappuccino,2,4.2,8.4,Mobile
+1061,2026-01-11,Sunday,Cappuccino,3,4.2,12.6,Cash
+1062,2026-01-12,Monday,Croissant,1,3.5,3.5,Mobile
+1063,2026-01-12,Monday,Latte,1,4.5,4.5,Mobile
+1064,2026-01-12,Monday,Cold Brew,2,4.8,9.6,Mobile
+1065,2026-01-12,Monday,Espresso,1,3.0,3.0,Card
+1066,2026-01-12,Monday,Latte,3,4.5,13.5,Cash
+1067,2026-01-13,Tuesday,Cold Brew,3,4.8,14.4,Card
+1068,2026-01-13,Tuesday,Croissant,1,3.5,3.5,Card
+1069,2026-01-13,Tuesday,Croissant,1,3.5,3.5,Card
+1070,2026-01-13,Tuesday,Blueberry Muffin,2,3.2,6.4,Card
+1071,2026-01-13,Tuesday,Croissant,1,3.5,3.5,Card
+1072,2026-01-14,Wednesday,Croissant,1,3.5,3.5,Card
+1073,2026-01-14,Wednesday,Espresso,1,3.0,3.0,Cash
+1074,2026-01-14,Wednesday,Blueberry Muffin,1,3.2,3.2,Card
+1075,2026-01-14,Wednesday,Cappuccino,2,4.2,8.4,Card
+1076,2026-01-14,Wednesday,Cappuccino,2,4.2,8.4,Mobile
+1077,2026-01-15,Thursday,Blueberry Muffin,1,3.2,3.2,Card
+1078,2026-01-15,Thursday,Espresso,2,3.0,6.0,Cash
+1079,2026-01-15,Thursday,Cappuccino,3,4.2,12.6,Cash
+1080,2026-01-15,Thursday,Cold Brew,3,4.8,14.4,Cash
+1081,2026-01-15,Thursday,Espresso,1,3.0,3.0,Card
+1082,2026-01-16,Friday,Cappuccino,2,4.2,8.4,Card
+1083,2026-01-16,Friday,Espresso,1,3.0,3.0,Mobile
+1084,2026-01-16,Friday,Croissant,2,3.5,7.0,Card
+1085,2026-01-17,Saturday,Blueberry Muffin,1,3.2,3.2,Card
+1086,2026-01-17,Saturday,Blueberry Muffin,1,3.2,3.2,Mobile
+1087,2026-01-17,Saturday,Blueberry Muffin,1,3.2,3.2,Mobile
+1088,2026-01-17,Saturday,Cappuccino,2,4.2,8.4,Cash
+1089,2026-01-17,Saturday,Latte,3,4.5,13.5,Mobile
+1090,2026-01-17,Saturday,Cold Brew,2,4.8,9.6,Card
+1091,2026-01-17,Saturday,Blueberry Muffin,1,3.2,3.2,Card
+1092,2026-01-17,Saturday,Cappuccino,1,4.2,4.2,Card
+1093,2026-01-17,Saturday,Croissant,2,3.5,7.0,Card
+1094,2026-01-18,Sunday,Croissant,2,3.5,7.0,Cash
+1095,2026-01-18,Sunday,Cappuccino,2,4.2,8.4,Card
+1096,2026-01-18,Sunday,Latte,1,4.5,4.5,Card
+1097,2026-01-18,Sunday,Croissant,3,3.5,10.5,Card
+1098,2026-01-18,Sunday,Cold Brew,1,4.8,4.8,Card
+1099,2026-01-18,Sunday,Latte,1,4.5,4.5,Card
+1100,2026-01-18,Sunday,Espresso,2,3.0,6.0,Card
+1101,2026-01-18,Sunday,Croissant,1,3.5,3.5,Cash
+1102,2026-01-18,Sunday,Croissant,2,3.5,7.0,Card
+1103,2026-01-18,Sunday,Latte,3,4.5,13.5,Cash
+1104,2026-01-19,Monday,Blueberry Muffin,2,3.2,6.4,Mobile
+1105,2026-01-19,Monday,Croissant,1,3.5,3.5,Card
+1106,2026-01-19,Monday,Croissant,2,3.5,7.0,Card
+1107,2026-01-19,Monday,Cold Brew,1,4.8,4.8,Card
+1108,2026-01-19,Monday,Cappuccino,1,4.2,4.2,Card
+1109,2026-01-19,Monday,Cold Brew,2,4.8,9.6,Card
+1110,2026-01-20,Tuesday,Latte,1,4.5,4.5,Mobile
+1111,2026-01-20,Tuesday,Latte,2,4.5,9.0,Card
+1112,2026-01-20,Tuesday,Cappuccino,1,4.2,4.2,Cash
+1113,2026-01-20,Tuesday,Latte,1,4.5,4.5,Mobile
+1114,2026-01-20,Tuesday,Croissant,1,3.5,3.5,Card
+1115,2026-01-20,Tuesday,Cold Brew,1,4.8,4.8,Card
+1116,2026-01-20,Tuesday,Blueberry Muffin,1,3.2,3.2,Mobile
+1117,2026-01-21,Wednesday,Croissant,2,3.5,7.0,Card
+1118,2026-01-21,Wednesday,Blueberry Muffin,2,3.2,6.4,Cash
+1119,2026-01-21,Wednesday,Croissant,1,3.5,3.5,Mobile
+1120,2026-01-21,Wednesday,Cappuccino,2,4.2,8.4,Card
+1121,2026-01-21,Wednesday,Cold Brew,2,4.8,9.6,Cash
+1122,2026-01-21,Wednesday,Latte,3,4.5,13.5,Card
+1123,2026-01-21,Wednesday,Cold Brew,1,4.8,4.8,Card
+1124,2026-01-22,Thursday,Latte,1,4.5,4.5,Cash
+1125,2026-01-22,Thursday,Cappuccino,1,4.2,4.2,Card
+1126,2026-01-22,Thursday,Cold Brew,1,4.8,4.8,Card
+1127,2026-01-22,Thursday,Cold Brew,2,4.8,9.6,Card
+1128,2026-01-22,Thursday,Blueberry Muffin,1,3.2,3.2,Card
+1129,2026-01-23,Friday,Croissant,2,3.5,7.0,Cash
+1130,2026-01-23,Friday,Cold Brew,1,4.8,4.8,Cash
+1131,2026-01-23,Friday,Espresso,1,3.0,3.0,Cash
+1132,2026-01-23,Friday,Latte,1,4.5,4.5,Mobile
+1133,2026-01-23,Friday,Cold Brew,3,4.8,14.4,Card
+1134,2026-01-23,Friday,Cold Brew,1,4.8,4.8,Cash
+1135,2026-01-24,Saturday,Latte,1,4.5,4.5,Card
+1136,2026-01-24,Saturday,Latte,1,4.5,4.5,Cash
+1137,2026-01-24,Saturday,Espresso,1,3.0,3.0,Card
+1138,2026-01-24,Saturday,Espresso,1,3.0,3.0,Mobile
+1139,2026-01-24,Saturday,Blueberry Muffin,1,3.2,3.2,Mobile
+1140,2026-01-24,Saturday,Cappuccino,2,4.2,8.4,Mobile
+1141,2026-01-24,Saturday,Blueberry Muffin,1,3.2,3.2,Card
+1142,2026-01-24,Saturday,Espresso,1,3.0,3.0,Card
+1143,2026-01-24,Saturday,Cold Brew,1,4.8,4.8,Cash
+1144,2026-01-24,Saturday,Latte,3,4.5,13.5,Card
+1145,2026-01-25,Sunday,Latte,2,4.5,9.0,Card
+1146,2026-01-25,Sunday,Latte,1,4.5,4.5,Card
+1147,2026-01-25,Sunday,Cold Brew,1,4.8,4.8,Cash
+1148,2026-01-25,Sunday,Croissant,2,3.5,7.0,Cash
+1149,2026-01-25,Sunday,Croissant,1,3.5,3.5,Card
+1150,2026-01-25,Sunday,Croissant,3,3.5,10.5,Card
+1151,2026-01-25,Sunday,Latte,1,4.5,4.5,Cash
+1152,2026-01-25,Sunday,Latte,1,4.5,4.5,Card
+1153,2026-01-26,Monday,Blueberry Muffin,1,3.2,3.2,Card
+1154,2026-01-26,Monday,Espresso,2,3.0,6.0,Card
+1155,2026-01-26,Monday,Espresso,1,3.0,3.0,Card
+1156,2026-01-26,Monday,Espresso,1,3.0,3.0,Card
+1157,2026-01-26,Monday,Latte,3,4.5,13.5,Card
+1158,2026-01-27,Tuesday,Cold Brew,1,4.8,4.8,Mobile
+1159,2026-01-27,Tuesday,Latte,3,4.5,13.5,Mobile
+1160,2026-01-27,Tuesday,Blueberry Muffin,2,3.2,6.4,Mobile
+1161,2026-01-27,Tuesday,Croissant,1,3.5,3.5,Card
+1162,2026-01-27,Tuesday,Cappuccino,1,4.2,4.2,Card
+1163,2026-01-27,Tuesday,Blueberry Muffin,3,3.2,9.6,Card
+1164,2026-01-27,Tuesday,Cold Brew,1,4.8,4.8,Card
+1165,2026-01-28,Wednesday,Latte,1,4.5,4.5,Cash
+1166,2026-01-28,Wednesday,Cold Brew,1,4.8,4.8,Card
+1167,2026-01-28,Wednesday,Latte,3,4.5,13.5,Mobile
+1168,2026-01-28,Wednesday,Croissant,3,3.5,10.5,Cash
+1169,2026-01-29,Thursday,Cappuccino,3,4.2,12.6,Cash
+1170,2026-01-29,Thursday,Latte,2,4.5,9.0,Card
+1171,2026-01-29,Thursday,Cappuccino,1,4.2,4.2,Mobile
+1172,2026-01-29,Thursday,Latte,1,4.5,4.5,Cash
+1173,2026-01-29,Thursday,Espresso,2,3.0,6.0,Cash
+1174,2026-01-29,Thursday,Cappuccino,1,4.2,4.2,Cash
+1175,2026-01-29,Thursday,Cappuccino,1,4.2,4.2,Card
+1176,2026-01-30,Friday,Espresso,2,3.0,6.0,Card
+1177,2026-01-30,Friday,Cold Brew,1,4.8,4.8,Card
+1178,2026-01-30,Friday,Cappuccino,2,4.2,8.4,Card
+1179,2026-01-31,Saturday,Espresso,1,3.0,3.0,Card
+1180,2026-01-31,Saturday,Cold Brew,2,4.8,9.6,Card
+1181,2026-01-31,Saturday,Cold Brew,1,4.8,4.8,Cash
+1182,2026-01-31,Saturday,Espresso,3,3.0,9.0,Card
+1183,2026-01-31,Saturday,Latte,2,4.5,9.0,Card
+1184,2026-01-31,Saturday,Blueberry Muffin,3,3.2,9.6,Mobile
+1185,2026-02-01,Sunday,Blueberry Muffin,2,3.2,6.4,Card
+1186,2026-02-01,Sunday,Espresso,3,3.0,9.0,Card
+1187,2026-02-01,Sunday,Latte,3,4.5,13.5,Mobile
+1188,2026-02-01,Sunday,Blueberry Muffin,3,3.2,9.6,Card
+1189,2026-02-01,Sunday,Croissant,2,3.5,7.0,Card
+1190,2026-02-01,Sunday,Blueberry Muffin,2,3.2,6.4,Card
+1191,2026-02-01,Sunday,Latte,1,4.5,4.5,Card
+1192,2026-02-01,Sunday,Cappuccino,3,4.2,12.6,Cash
+1193,2026-02-02,Monday,Cold Brew,2,4.8,9.6,Card
+1194,2026-02-02,Monday,Blueberry Muffin,1,3.2,3.2,Card
+1195,2026-02-02,Monday,Cold Brew,1,4.8,4.8,Card
+1196,2026-02-03,Tuesday,Latte,3,4.5,13.5,Card
+1197,2026-02-03,Tuesday,Blueberry Muffin,2,3.2,6.4,Card
+1198,2026-02-03,Tuesday,Blueberry Muffin,3,3.2,9.6,Mobile
+1199,2026-02-03,Tuesday,Espresso,1,3.0,3.0,Cash
+1200,2026-02-03,Tuesday,Cappuccino,3,4.2,12.6,Card
+1201,2026-02-03,Tuesday,Cappuccino,3,4.2,12.6,Mobile
+1202,2026-02-04,Wednesday,Cold Brew,1,4.8,4.8,Mobile
+1203,2026-02-04,Wednesday,Blueberry Muffin,1,3.2,3.2,Card
+1204,2026-02-04,Wednesday,Croissant,3,3.5,10.5,Card
+1205,2026-02-04,Wednesday,Latte,2,4.5,9.0,Card
+1206,2026-02-04,Wednesday,Espresso,1,3.0,3.0,Cash
+1207,2026-02-04,Wednesday,Croissant,2,3.5,7.0,Card
+1208,2026-02-05,Thursday,Cold Brew,1,4.8,4.8,Mobile
+1209,2026-02-05,Thursday,Espresso,3,3.0,9.0,Card
+1210,2026-02-05,Thursday,Blueberry Muffin,1,3.2,3.2,Mobile
+1211,2026-02-06,Friday,Blueberry Muffin,2,3.2,6.4,Cash
+1212,2026-02-06,Friday,Cold Brew,2,4.8,9.6,Mobile
+1213,2026-02-06,Friday,Latte,2,4.5,9.0,Card
+1214,2026-02-06,Friday,Espresso,1,3.0,3.0,Mobile
+1215,2026-02-06,Friday,Latte,1,4.5,4.5,Mobile
+1216,2026-02-07,Saturday,Croissant,2,3.5,7.0,Cash
+1217,2026-02-07,Saturday,Cold Brew,1,4.8,4.8,Card
+1218,2026-02-07,Saturday,Latte,2,4.5,9.0,Card
+1219,2026-02-07,Saturday,Cappuccino,3,4.2,12.6,Cash
+1220,2026-02-07,Saturday,Espresso,1,3.0,3.0,Cash
+1221,2026-02-07,Saturday,Latte,3,4.5,13.5,Cash
+1222,2026-02-08,Sunday,Cold Brew,2,4.8,9.6,Mobile
+1223,2026-02-08,Sunday,Latte,1,4.5,4.5,Card
+1224,2026-02-08,Sunday,Cold Brew,3,4.8,14.4,Mobile
+1225,2026-02-08,Sunday,Cold Brew,1,4.8,4.8,Card
+1226,2026-02-08,Sunday,Cold Brew,1,4.8,4.8,Mobile
+1227,2026-02-08,Sunday,Espresso,1,3.0,3.0,Cash
+1228,2026-02-08,Sunday,Latte,1,4.5,4.5,Cash
+1229,2026-02-09,Monday,Latte,1,4.5,4.5,Card
+1230,2026-02-09,Monday,Blueberry Muffin,1,3.2,3.2,Cash
+1231,2026-02-09,Monday,Espresso,1,3.0,3.0,Mobile
+1232,2026-02-09,Monday,Cold Brew,2,4.8,9.6,Card
+1233,2026-02-09,Monday,Espresso,2,3.0,6.0,Cash
+1234,2026-02-09,Monday,Latte,1,4.5,4.5,Card
+1235,2026-02-10,Tuesday,Blueberry Muffin,1,3.2,3.2,Card
+1236,2026-02-10,Tuesday,Cappuccino,1,4.2,4.2,Mobile
+1237,2026-02-10,Tuesday,Croissant,1,3.5,3.5,Card
+1238,2026-02-11,Wednesday,Cold Brew,1,4.8,4.8,Mobile
+1239,2026-02-11,Wednesday,Croissant,2,3.5,7.0,Card
+1240,2026-02-11,Wednesday,Blueberry Muffin,1,3.2,3.2,Card
+1241,2026-02-11,Wednesday,Blueberry Muffin,2,3.2,6.4,Mobile
+1242,2026-02-11,Wednesday,Croissant,1,3.5,3.5,Cash
+1243,2026-02-12,Thursday,Latte,2,4.5,9.0,Card
+1244,2026-02-12,Thursday,Cappuccino,2,4.2,8.4,Mobile
+1245,2026-02-12,Thursday,Espresso,1,3.0,3.0,Cash
+1246,2026-02-12,Thursday,Espresso,3,3.0,9.0,Cash
+1247,2026-02-12,Thursday,Cold Brew,3,4.8,14.4,Card
+1248,2026-02-12,Thursday,Espresso,2,3.0,6.0,Mobile
+1249,2026-02-13,Friday,Cappuccino,3,4.2,12.6,Card
+1250,2026-02-13,Friday,Latte,1,4.5,4.5,Mobile
+1251,2026-02-13,Friday,Croissant,1,3.5,3.5,Mobile
+1252,2026-02-14,Saturday,Cold Brew,2,4.8,9.6,Card
+1253,2026-02-14,Saturday,Croissant,1,3.5,3.5,Card
+1254,2026-02-14,Saturday,Latte,1,4.5,4.5,Cash
+1255,2026-02-14,Saturday,Croissant,1,3.5,3.5,Cash
+1256,2026-02-14,Saturday,Cappuccino,1,4.2,4.2,Cash
+1257,2026-02-14,Saturday,Croissant,1,3.5,3.5,Card
+1258,2026-02-14,Saturday,Blueberry Muffin,2,3.2,6.4,Mobile
+1259,2026-02-14,Saturday,Cold Brew,3,4.8,14.4,Card
+1260,2026-02-15,Sunday,Espresso,1,3.0,3.0,Card
+1261,2026-02-15,Sunday,Cold Brew,1,4.8,4.8,Cash
+1262,2026-02-15,Sunday,Cappuccino,3,4.2,12.6,Card
+1263,2026-02-15,Sunday,Latte,1,4.5,4.5,Card
+1264,2026-02-15,Sunday,Cold Brew,2,4.8,9.6,Mobile
+1265,2026-02-15,Sunday,Cold Brew,1,4.8,4.8,Card
+1266,2026-02-15,Sunday,Cappuccino,1,4.2,4.2,Mobile
+1267,2026-02-15,Sunday,Blueberry Muffin,2,3.2,6.4,Mobile
+1268,2026-02-15,Sunday,Latte,1,4.5,4.5,Mobile
+1269,2026-02-16,Monday,Cold Brew,2,4.8,9.6,Card
+1270,2026-02-16,Monday,Latte,1,4.5,4.5,Card
+1271,2026-02-16,Monday,Cappuccino,2,4.2,8.4,Card
+1272,2026-02-16,Monday,Blueberry Muffin,3,3.2,9.6,Mobile
+1273,2026-02-16,Monday,Latte,2,4.5,9.0,Card
+1274,2026-02-16,Monday,Latte,1,4.5,4.5,Card
+1275,2026-02-16,Monday,Croissant,1,3.5,3.5,Cash
+1276,2026-02-17,Tuesday,Blueberry Muffin,1,3.2,3.2,Mobile
+1277,2026-02-17,Tuesday,Blueberry Muffin,1,3.2,3.2,Card
+1278,2026-02-17,Tuesday,Latte,1,4.5,4.5,Card
+1279,2026-02-17,Tuesday,Cold Brew,1,4.8,4.8,Card
+1280,2026-02-18,Wednesday,Latte,1,4.5,4.5,Cash
+1281,2026-02-18,Wednesday,Cold Brew,1,4.8,4.8,Cash
+1282,2026-02-18,Wednesday,Blueberry Muffin,1,3.2,3.2,Mobile
+1283,2026-02-18,Wednesday,Croissant,1,3.5,3.5,Card
+1284,2026-02-18,Wednesday,Latte,2,4.5,9.0,Cash
+1285,2026-02-18,Wednesday,Latte,1,4.5,4.5,Card
+1286,2026-02-18,Wednesday,Cold Brew,3,4.8,14.4,Mobile
+1287,2026-02-19,Thursday,Espresso,1,3.0,3.0,Mobile
+1288,2026-02-19,Thursday,Espresso,1,3.0,3.0,Mobile
+1289,2026-02-19,Thursday,Latte,3,4.5,13.5,Cash
+1290,2026-02-20,Friday,Espresso,3,3.0,9.0,Mobile
+1291,2026-02-20,Friday,Cappuccino,1,4.2,4.2,Cash
+1292,2026-02-20,Friday,Blueberry Muffin,2,3.2,6.4,Card
+1293,2026-02-20,Friday,Cappuccino,2,4.2,8.4,Card
+1294,2026-02-20,Friday,Espresso,1,3.0,3.0,Card
+1295,2026-02-20,Friday,Cold Brew,1,4.8,4.8,Cash
+1296,2026-02-21,Saturday,Latte,2,4.5,9.0,Mobile
+1297,2026-02-21,Saturday,Croissant,1,3.5,3.5,Card
+1298,2026-02-21,Saturday,Cold Brew,2,4.8,9.6,Card
+1299,2026-02-21,Saturday,Croissant,1,3.5,3.5,Mobile
+1300,2026-02-21,Saturday,Latte,1,4.5,4.5,Card
+1301,2026-02-21,Saturday,Croissant,1,3.5,3.5,Mobile
+1302,2026-02-21,Saturday,Latte,3,4.5,13.5,Card
+1303,2026-02-21,Saturday,Cappuccino,2,4.2,8.4,Mobile
+1304,2026-02-22,Sunday,Blueberry Muffin,1,3.2,3.2,Card
+1305,2026-02-22,Sunday,Cappuccino,1,4.2,4.2,Card
+1306,2026-02-22,Sunday,Cappuccino,3,4.2,12.6,Mobile
+1307,2026-02-22,Sunday,Latte,1,4.5,4.5,Mobile
+1308,2026-02-22,Sunday,Espresso,1,3.0,3.0,Mobile
+1309,2026-02-22,Sunday,Cappuccino,1,4.2,4.2,Card
+1310,2026-02-22,Sunday,Latte,1,4.5,4.5,Card
+1311,2026-02-22,Sunday,Espresso,2,3.0,6.0,Card
+1312,2026-02-23,Monday,Cappuccino,2,4.2,8.4,Cash
+1313,2026-02-23,Monday,Espresso,2,3.0,6.0,Card
+1314,2026-02-23,Monday,Latte,3,4.5,13.5,Mobile
+1315,2026-02-23,Monday,Cappuccino,1,4.2,4.2,Mobile
+1316,2026-02-23,Monday,Cappuccino,1,4.2,4.2,Cash
+1317,2026-02-23,Monday,Blueberry Muffin,2,3.2,6.4,Card
+1318,2026-02-23,Monday,Blueberry Muffin,2,3.2,6.4,Card
+1319,2026-02-24,Tuesday,Latte,2,4.5,9.0,Card
+1320,2026-02-24,Tuesday,Cold Brew,1,4.8,4.8,Card
+1321,2026-02-24,Tuesday,Espresso,1,3.0,3.0,Card
+1322,2026-02-24,Tuesday,Croissant,1,3.5,3.5,Cash
+1323,2026-02-24,Tuesday,Espresso,1,3.0,3.0,Card
+1324,2026-02-24,Tuesday,Espresso,3,3.0,9.0,Cash
+1325,2026-02-25,Wednesday,Espresso,1,3.0,3.0,Card
+1326,2026-02-25,Wednesday,Latte,1,4.5,4.5,Card
+1327,2026-02-25,Wednesday,Cold Brew,3,4.8,14.4,Mobile
+1328,2026-02-25,Wednesday,Cold Brew,1,4.8,4.8,Mobile
+1329,2026-02-25,Wednesday,Cold Brew,1,4.8,4.8,Mobile
+1330,2026-02-26,Thursday,Latte,3,4.5,13.5,Cash
+1331,2026-02-26,Thursday,Blueberry Muffin,1,3.2,3.2,Card
+1332,2026-02-26,Thursday,Espresso,1,3.0,3.0,Mobile
+1333,2026-02-26,Thursday,Espresso,2,3.0,6.0,Card
+1334,2026-02-27,Friday,Cappuccino,2,4.2,8.4,Card
+1335,2026-02-27,Friday,Cappuccino,2,4.2,8.4,Card
+1336,2026-02-27,Friday,Blueberry Muffin,1,3.2,3.2,Mobile
+1337,2026-02-27,Friday,Croissant,2,3.5,7.0,Cash
+1338,2026-02-27,Friday,Cappuccino,2,4.2,8.4,Card
+1339,2026-02-27,Friday,Latte,1,4.5,4.5,Card
+1340,2026-02-27,Friday,Cappuccino,1,4.2,4.2,Mobile
+1341,2026-02-28,Saturday,Blueberry Muffin,2,3.2,6.4,Card
+1342,2026-02-28,Saturday,Cappuccino,1,4.2,4.2,Mobile
+1343,2026-02-28,Saturday,Cold Brew,2,4.8,9.6,Card
+1344,2026-02-28,Saturday,Blueberry Muffin,2,3.2,6.4,Card
+1345,2026-02-28,Saturday,Espresso,1,3.0,3.0,Cash
+1346,2026-02-28,Saturday,Croissant,1,3.5,3.5,Cash
+1347,2026-02-28,Saturday,Espresso,3,3.0,9.0,Cash
+1348,2026-02-28,Saturday,Cappuccino,2,4.2,8.4,Card
+1349,2026-02-28,Saturday,Cappuccino,1,4.2,4.2,Card
+1350,2026-03-01,Sunday,Espresso,2,3.0,6.0,Card
+1351,2026-03-01,Sunday,Espresso,1,3.0,3.0,Mobile
+1352,2026-03-01,Sunday,Espresso,1,3.0,3.0,Card
+1353,2026-03-01,Sunday,Blueberry Muffin,1,3.2,3.2,Mobile
+1354,2026-03-01,Sunday,Latte,1,4.5,4.5,Card
+1355,2026-03-01,Sunday,Cold Brew,1,4.8,4.8,Mobile
+1356,2026-03-01,Sunday,Espresso,1,3.0,3.0,Cash
+1357,2026-03-02,Monday,Latte,1,4.5,4.5,Card
+1358,2026-03-02,Monday,Croissant,2,3.5,7.0,Card
+1359,2026-03-02,Monday,Latte,1,4.5,4.5,Card
+1360,2026-03-02,Monday,Cold Brew,2,4.8,9.6,Cash
+1361,2026-03-03,Tuesday,Latte,3,4.5,13.5,Cash
+1362,2026-03-03,Tuesday,Cappuccino,1,4.2,4.2,Cash
+1363,2026-03-03,Tuesday,Espresso,1,3.0,3.0,Card
+1364,2026-03-04,Wednesday,Espresso,1,3.0,3.0,Card
+1365,2026-03-04,Wednesday,Latte,1,4.5,4.5,Mobile
+1366,2026-03-04,Wednesday,Blueberry Muffin,1,3.2,3.2,Card
+1367,2026-03-04,Wednesday,Croissant,1,3.5,3.5,Card
+1368,2026-03-05,Thursday,Latte,2,4.5,9.0,Mobile
+1369,2026-03-05,Thursday,Latte,2,4.5,9.0,Card
+1370,2026-03-05,Thursday,Cold Brew,3,4.8,14.4,Card
+1371,2026-03-05,Thursday,Blueberry Muffin,2,3.2,6.4,Card
+1372,2026-03-06,Friday,Cold Brew,3,4.8,14.4,Cash
+1373,2026-03-06,Friday,Cold Brew,1,4.8,4.8,Cash
+1374,2026-03-06,Friday,Cold Brew,1,4.8,4.8,Cash
+1375,2026-03-06,Friday,Blueberry Muffin,2,3.2,6.4,Cash
+1376,2026-03-07,Saturday,Cold Brew,1,4.8,4.8,Cash
+1377,2026-03-07,Saturday,Blueberry Muffin,1,3.2,3.2,Mobile
+1378,2026-03-07,Saturday,Blueberry Muffin,2,3.2,6.4,Card
+1379,2026-03-07,Saturday,Latte,2,4.5,9.0,Card
+1380,2026-03-07,Saturday,Cold Brew,1,4.8,4.8,Card
+1381,2026-03-07,Saturday,Cold Brew,2,4.8,9.6,Cash
+1382,2026-03-07,Saturday,Cold Brew,1,4.8,4.8,Card
+1383,2026-03-07,Saturday,Latte,1,4.5,4.5,Card
+1384,2026-03-07,Saturday,Blueberry Muffin,2,3.2,6.4,Card
+1385,2026-03-08,Sunday,Croissant,1,3.5,3.5,Card
+1386,2026-03-08,Sunday,Cappuccino,1,4.2,4.2,Cash
+1387,2026-03-08,Sunday,Cappuccino,2,4.2,8.4,Card
+1388,2026-03-08,Sunday,Latte,1,4.5,4.5,Mobile
+1389,2026-03-08,Sunday,Cold Brew,1,4.8,4.8,Cash
+1390,2026-03-08,Sunday,Cappuccino,1,4.2,4.2,Mobile
+1391,2026-03-08,Sunday,Espresso,1,3.0,3.0,Mobile
+1392,2026-03-08,Sunday,Latte,3,4.5,13.5,Card
+1393,2026-03-08,Sunday,Blueberry Muffin,1,3.2,3.2,Mobile
+1394,2026-03-08,Sunday,Croissant,1,3.5,3.5,Mobile
+1395,2026-03-09,Monday,Croissant,1,3.5,3.5,Card
+1396,2026-03-09,Monday,Cold Brew,2,4.8,9.6,Card
+1397,2026-03-09,Monday,Cold Brew,1,4.8,4.8,Card
+1398,2026-03-09,Monday,Cappuccino,1,4.2,4.2,Card
+1399,2026-03-10,Tuesday,Croissant,3,3.5,10.5,Card
+1400,2026-03-10,Tuesday,Blueberry Muffin,1,3.2,3.2,Card
+1401,2026-03-10,Tuesday,Cold Brew,2,4.8,9.6,Mobile
+1402,2026-03-11,Wednesday,Blueberry Muffin,1,3.2,3.2,Mobile
+1403,2026-03-11,Wednesday,Espresso,2,3.0,6.0,Card
+1404,2026-03-11,Wednesday,Cold Brew,2,4.8,9.6,Cash
+1405,2026-03-11,Wednesday,Cold Brew,2,4.8,9.6,Mobile
+1406,2026-03-11,Wednesday,Cappuccino,1,4.2,4.2,Card
+1407,2026-03-11,Wednesday,Croissant,2,3.5,7.0,Mobile
+1408,2026-03-11,Wednesday,Cappuccino,2,4.2,8.4,Mobile
+1409,2026-03-12,Thursday,Cold Brew,2,4.8,9.6,Card
+1410,2026-03-12,Thursday,Latte,1,4.5,4.5,Cash
+1411,2026-03-12,Thursday,Cold Brew,1,4.8,4.8,Card
+1412,2026-03-12,Thursday,Cold Brew,2,4.8,9.6,Card
+1413,2026-03-13,Friday,Blueberry Muffin,1,3.2,3.2,Card
+1414,2026-03-13,Friday,Blueberry Muffin,1,3.2,3.2,Card
+1415,2026-03-13,Friday,Latte,2,4.5,9.0,Mobile
+1416,2026-03-14,Saturday,Latte,1,4.5,4.5,Card
+1417,2026-03-14,Saturday,Cappuccino,1,4.2,4.2,Mobile
+1418,2026-03-14,Saturday,Espresso,1,3.0,3.0,Card
+1419,2026-03-14,Saturday,Latte,1,4.5,4.5,Cash
+1420,2026-03-14,Saturday,Cappuccino,1,4.2,4.2,Cash
+1421,2026-03-14,Saturday,Cold Brew,1,4.8,4.8,Cash
+1422,2026-03-14,Saturday,Croissant,2,3.5,7.0,Card
+1423,2026-03-15,Sunday,Espresso,2,3.0,6.0,Card
+1424,2026-03-15,Sunday,Espresso,1,3.0,3.0,Card
+1425,2026-03-15,Sunday,Cappuccino,1,4.2,4.2,Mobile
+1426,2026-03-15,Sunday,Cappuccino,3,4.2,12.6,Cash
+1427,2026-03-15,Sunday,Blueberry Muffin,1,3.2,3.2,Mobile
+1428,2026-03-15,Sunday,Cappuccino,1,4.2,4.2,Card
+1429,2026-03-15,Sunday,Croissant,1,3.5,3.5,Cash
+1430,2026-03-15,Sunday,Cold Brew,2,4.8,9.6,Card
+1431,2026-03-15,Sunday,Espresso,2,3.0,6.0,Mobile
+1432,2026-03-15,Sunday,Blueberry Muffin,1,3.2,3.2,Cash
+1433,2026-03-16,Monday,Espresso,2,3.0,6.0,Card
+1434,2026-03-16,Monday,Espresso,1,3.0,3.0,Card
+1435,2026-03-16,Monday,Cold Brew,1,4.8,4.8,Card
+1436,2026-03-16,Monday,Croissant,3,3.5,10.5,Card
+1437,2026-03-16,Monday,Espresso,2,3.0,6.0,Cash
+1438,2026-03-16,Monday,Espresso,3,3.0,9.0,Cash
+1439,2026-03-17,Tuesday,Blueberry Muffin,1,3.2,3.2,Card
+1440,2026-03-17,Tuesday,Cappuccino,1,4.2,4.2,Mobile
+1441,2026-03-17,Tuesday,Cold Brew,2,4.8,9.6,Cash
+1442,2026-03-18,Wednesday,Cappuccino,2,4.2,8.4,Card
+1443,2026-03-18,Wednesday,Croissant,3,3.5,10.5,Card
+1444,2026-03-18,Wednesday,Latte,1,4.5,4.5,Card
+1445,2026-03-19,Thursday,Espresso,1,3.0,3.0,Card
+1446,2026-03-19,Thursday,Croissant,1,3.5,3.5,Card
+1447,2026-03-19,Thursday,Cold Brew,2,4.8,9.6,Cash
+1448,2026-03-19,Thursday,Croissant,1,3.5,3.5,Card
+1449,2026-03-19,Thursday,Espresso,2,3.0,6.0,Mobile
+1450,2026-03-19,Thursday,Cappuccino,1,4.2,4.2,Card
+1451,2026-03-19,Thursday,Cappuccino,3,4.2,12.6,Card
+1452,2026-03-20,Friday,Latte,1,4.5,4.5,Card
+1453,2026-03-20,Friday,Blueberry Muffin,1,3.2,3.2,Mobile
+1454,2026-03-20,Friday,Espresso,1,3.0,3.0,Card
+1455,2026-03-20,Friday,Blueberry Muffin,2,3.2,6.4,Cash
+1456,2026-03-20,Friday,Croissant,3,3.5,10.5,Mobile
+1457,2026-03-20,Friday,Croissant,2,3.5,7.0,Mobile
+1458,2026-03-21,Saturday,Cappuccino,1,4.2,4.2,Card
+1459,2026-03-21,Saturday,Latte,2,4.5,9.0,Card
+1460,2026-03-21,Saturday,Cold Brew,1,4.8,4.8,Card
+1461,2026-03-21,Saturday,Cappuccino,1,4.2,4.2,Card
+1462,2026-03-21,Saturday,Latte,2,4.5,9.0,Card
+1463,2026-03-21,Saturday,Cappuccino,2,4.2,8.4,Card
+1464,2026-03-21,Saturday,Croissant,2,3.5,7.0,Mobile
+1465,2026-03-22,Sunday,Cappuccino,2,4.2,8.4,Cash
+1466,2026-03-22,Sunday,Latte,1,4.5,4.5,Card
+1467,2026-03-22,Sunday,Blueberry Muffin,2,3.2,6.4,Card
+1468,2026-03-22,Sunday,Cold Brew,2,4.8,9.6,Mobile
+1469,2026-03-22,Sunday,Latte,3,4.5,13.5,Mobile
+1470,2026-03-22,Sunday,Cappuccino,1,4.2,4.2,Card
+1471,2026-03-22,Sunday,Espresso,1,3.0,3.0,Card
+1472,2026-03-22,Sunday,Latte,1,4.5,4.5,Cash
+1473,2026-03-22,Sunday,Blueberry Muffin,1,3.2,3.2,Cash
+1474,2026-03-22,Sunday,Blueberry Muffin,2,3.2,6.4,Mobile
+1475,2026-03-23,Monday,Espresso,1,3.0,3.0,Card
+1476,2026-03-23,Monday,Latte,2,4.5,9.0,Card
+1477,2026-03-23,Monday,Cappuccino,1,4.2,4.2,Card
+1478,2026-03-23,Monday,Blueberry Muffin,1,3.2,3.2,Card
+1479,2026-03-23,Monday,Blueberry Muffin,1,3.2,3.2,Card
+1480,2026-03-23,Monday,Cold Brew,1,4.8,4.8,Card
+1481,2026-03-23,Monday,Cold Brew,3,4.8,14.4,Mobile
+1482,2026-03-24,Tuesday,Croissant,3,3.5,10.5,Card
+1483,2026-03-24,Tuesday,Latte,2,4.5,9.0,Card
+1484,2026-03-24,Tuesday,Croissant,1,3.5,3.5,Card
+1485,2026-03-24,Tuesday,Cold Brew,2,4.8,9.6,Card
+1486,2026-03-24,Tuesday,Croissant,1,3.5,3.5,Card
+1487,2026-03-24,Tuesday,Latte,1,4.5,4.5,Card
+1488,2026-03-25,Wednesday,Croissant,1,3.5,3.5,Cash
+1489,2026-03-25,Wednesday,Cappuccino,3,4.2,12.6,Card
+1490,2026-03-25,Wednesday,Latte,1,4.5,4.5,Card
+1491,2026-03-26,Thursday,Blueberry Muffin,1,3.2,3.2,Card
+1492,2026-03-26,Thursday,Latte,2,4.5,9.0,Cash
+1493,2026-03-26,Thursday,Cappuccino,2,4.2,8.4,Card
+1494,2026-03-27,Friday,Latte,1,4.5,4.5,Card
+1495,2026-03-27,Friday,Cappuccino,1,4.2,4.2,Card
+1496,2026-03-27,Friday,Latte,3,4.5,13.5,Card
+1497,2026-03-27,Friday,Blueberry Muffin,3,3.2,9.6,Cash
+1498,2026-03-27,Friday,Cold Brew,1,4.8,4.8,Card
+1499,2026-03-27,Friday,Latte,3,4.5,13.5,Card
+1500,2026-03-28,Saturday,Espresso,1,3.0,3.0,Mobile
+1501,2026-03-28,Saturday,Espresso,1,3.0,3.0,Cash
+1502,2026-03-28,Saturday,Espresso,1,3.0,3.0,Card
+1503,2026-03-28,Saturday,Blueberry Muffin,1,3.2,3.2,Cash
+1504,2026-03-28,Saturday,Croissant,2,3.5,7.0,Mobile
+1505,2026-03-28,Saturday,Espresso,2,3.0,6.0,Card
+1506,2026-03-28,Saturday,Cold Brew,1,4.8,4.8,Mobile
+1507,2026-03-28,Saturday,Croissant,1,3.5,3.5,Cash
+1508,2026-03-29,Sunday,Blueberry Muffin,1,3.2,3.2,Card
+1509,2026-03-29,Sunday,Blueberry Muffin,1,3.2,3.2,Cash
+1510,2026-03-29,Sunday,Cappuccino,2,4.2,8.4,Card
+1511,2026-03-29,Sunday,Croissant,1,3.5,3.5,Cash
+1512,2026-03-29,Sunday,Latte,1,4.5,4.5,Cash
+1513,2026-03-29,Sunday,Cold Brew,1,4.8,4.8,Mobile
+1514,2026-03-29,Sunday,Blueberry Muffin,1,3.2,3.2,Mobile
+1515,2026-03-29,Sunday,Croissant,1,3.5,3.5,Cash
+1516,2026-03-29,Sunday,Croissant,1,3.5,3.5,Cash
+1517,2026-03-30,Monday,Blueberry Muffin,1,3.2,3.2,Mobile
+1518,2026-03-30,Monday,Cappuccino,1,4.2,4.2,Card
+1519,2026-03-30,Monday,Cold Brew,3,4.8,14.4,Card
+1520,2026-03-30,Monday,Blueberry Muffin,1,3.2,3.2,Cash
+1521,2026-03-31,Tuesday,Cold Brew,2,4.8,9.6,Card
+1522,2026-03-31,Tuesday,Cold Brew,3,4.8,14.4,Card
+1523,2026-03-31,Tuesday,Espresso,1,3.0,3.0,Cash
+1524,2026-04-01,Wednesday,Cold Brew,2,4.8,9.6,Card
+1525,2026-04-01,Wednesday,Cold Brew,3,4.8,14.4,Card
+1526,2026-04-01,Wednesday,Cold Brew,1,4.8,4.8,Card
+1527,2026-04-01,Wednesday,Espresso,2,3.0,6.0,Cash
+1528,2026-04-01,Wednesday,Croissant,1,3.5,3.5,Mobile
+1529,2026-04-02,Thursday,Blueberry Muffin,1,3.2,3.2,Card
+1530,2026-04-02,Thursday,Cold Brew,2,4.8,9.6,Cash
+1531,2026-04-02,Thursday,Croissant,1,3.5,3.5,Card
+1532,2026-04-02,Thursday,Espresso,2,3.0,6.0,Card
+1533,2026-04-02,Thursday,Croissant,1,3.5,3.5,Cash
+1534,2026-04-02,Thursday,Espresso,3,3.0,9.0,Card
+1535,2026-04-02,Thursday,Blueberry Muffin,1,3.2,3.2,Card
+1536,2026-04-03,Friday,Croissant,2,3.5,7.0,Cash
+1537,2026-04-03,Friday,Cappuccino,1,4.2,4.2,Cash
+1538,2026-04-03,Friday,Cappuccino,1,4.2,4.2,Card
+1539,2026-04-03,Friday,Cappuccino,3,4.2,12.6,Card
+1540,2026-04-03,Friday,Cappuccino,2,4.2,8.4,Card
+1541,2026-04-04,Saturday,Espresso,3,3.0,9.0,Cash
+1542,2026-04-04,Saturday,Cold Brew,1,4.8,4.8,Card
+1543,2026-04-04,Saturday,Latte,3,4.5,13.5,Card
+1544,2026-04-04,Saturday,Espresso,1,3.0,3.0,Mobile
+1545,2026-04-04,Saturday,Cold Brew,1,4.8,4.8,Card
+1546,2026-04-04,Saturday,Cold Brew,2,4.8,9.6,Card
+1547,2026-04-04,Saturday,Croissant,3,3.5,10.5,Cash
+1548,2026-04-05,Sunday,Latte,1,4.5,4.5,Cash
+1549,2026-04-05,Sunday,Croissant,3,3.5,10.5,Mobile
+1550,2026-04-05,Sunday,Latte,3,4.5,13.5,Card
+1551,2026-04-05,Sunday,Cold Brew,3,4.8,14.4,Mobile
+1552,2026-04-05,Sunday,Cappuccino,3,4.2,12.6,Card
+1553,2026-04-05,Sunday,Blueberry Muffin,1,3.2,3.2,Card
+1554,2026-04-05,Sunday,Cold Brew,2,4.8,9.6,Cash
+1555,2026-04-05,Sunday,Espresso,3,3.0,9.0,Card
+1556,2026-04-05,Sunday,Cold Brew,1,4.8,4.8,Mobile
+1557,2026-04-06,Monday,Espresso,2,3.0,6.0,Mobile
+1558,2026-04-06,Monday,Cold Brew,1,4.8,4.8,Mobile
+1559,2026-04-06,Monday,Croissant,3,3.5,10.5,Card
+1560,2026-04-06,Monday,Blueberry Muffin,1,3.2,3.2,Card
+1561,2026-04-07,Tuesday,Cold Brew,1,4.8,4.8,Card
+1562,2026-04-07,Tuesday,Espresso,2,3.0,6.0,Card
+1563,2026-04-07,Tuesday,Cappuccino,3,4.2,12.6,Card
+1564,2026-04-07,Tuesday,Croissant,1,3.5,3.5,Card
+1565,2026-04-07,Tuesday,Croissant,2,3.5,7.0,Card
+1566,2026-04-07,Tuesday,Blueberry Muffin,2,3.2,6.4,Card
+1567,2026-04-08,Wednesday,Croissant,1,3.5,3.5,Mobile
+1568,2026-04-08,Wednesday,Blueberry Muffin,2,3.2,6.4,Card
+1569,2026-04-08,Wednesday,Blueberry Muffin,1,3.2,3.2,Mobile
+1570,2026-04-08,Wednesday,Croissant,1,3.5,3.5,Cash
+1571,2026-04-08,Wednesday,Blueberry Muffin,1,3.2,3.2,Cash
+1572,2026-04-09,Thursday,Cold Brew,2,4.8,9.6,Card
+1573,2026-04-09,Thursday,Latte,1,4.5,4.5,Mobile
+1574,2026-04-09,Thursday,Cold Brew,3,4.8,14.4,Cash
+1575,2026-04-09,Thursday,Croissant,1,3.5,3.5,Card
+1576,2026-04-09,Thursday,Cappuccino,1,4.2,4.2,Mobile
+1577,2026-04-10,Friday,Cappuccino,2,4.2,8.4,Mobile
+1578,2026-04-10,Friday,Cappuccino,1,4.2,4.2,Card
+1579,2026-04-10,Friday,Latte,3,4.5,13.5,Card
+1580,2026-04-10,Friday,Cold Brew,3,4.8,14.4,Card
+1581,2026-04-10,Friday,Cappuccino,1,4.2,4.2,Mobile
+1582,2026-04-10,Friday,Cold Brew,1,4.8,4.8,Card
+1583,2026-04-10,Friday,Cold Brew,1,4.8,4.8,Card
+1584,2026-04-11,Saturday,Blueberry Muffin,2,3.2,6.4,Cash
+1585,2026-04-11,Saturday,Cold Brew,3,4.8,14.4,Card
+1586,2026-04-11,Saturday,Cold Brew,1,4.8,4.8,Cash
+1587,2026-04-11,Saturday,Espresso,1,3.0,3.0,Cash
+1588,2026-04-11,Saturday,Espresso,2,3.0,6.0,Mobile
+1589,2026-04-11,Saturday,Cold Brew,2,4.8,9.6,Card
+1590,2026-04-11,Saturday,Blueberry Muffin,1,3.2,3.2,Card
+1591,2026-04-11,Saturday,Espresso,2,3.0,6.0,Card
+1592,2026-04-12,Sunday,Croissant,1,3.5,3.5,Card
+1593,2026-04-12,Sunday,Croissant,1,3.5,3.5,Card
+1594,2026-04-12,Sunday,Blueberry Muffin,1,3.2,3.2,Card
+1595,2026-04-12,Sunday,Latte,3,4.5,13.5,Cash
+1596,2026-04-12,Sunday,Espresso,2,3.0,6.0,Card
+1597,2026-04-12,Sunday,Croissant,1,3.5,3.5,Card
+1598,2026-04-13,Monday,Cold Brew,1,4.8,4.8,Card
+1599,2026-04-13,Monday,Cappuccino,2,4.2,8.4,Card
+1600,2026-04-13,Monday,Croissant,3,3.5,10.5,Card
+1601,2026-04-13,Monday,Blueberry Muffin,2,3.2,6.4,Cash
+1602,2026-04-14,Tuesday,Cold Brew,3,4.8,14.4,Card
+1603,2026-04-14,Tuesday,Croissant,1,3.5,3.5,Mobile
+1604,2026-04-14,Tuesday,Blueberry Muffin,1,3.2,3.2,Card
+1605,2026-04-14,Tuesday,Espresso,2,3.0,6.0,Card
+1606,2026-04-15,Wednesday,Cold Brew,2,4.8,9.6,Card
+1607,2026-04-15,Wednesday,Cold Brew,2,4.8,9.6,Card
+1608,2026-04-15,Wednesday,Blueberry Muffin,2,3.2,6.4,Card
+1609,2026-04-15,Wednesday,Cold Brew,1,4.8,4.8,Card
+1610,2026-04-16,Thursday,Espresso,2,3.0,6.0,Mobile
+1611,2026-04-16,Thursday,Blueberry Muffin,1,3.2,3.2,Mobile
+1612,2026-04-16,Thursday,Espresso,2,3.0,6.0,Mobile
+1613,2026-04-16,Thursday,Blueberry Muffin,1,3.2,3.2,Card
+1614,2026-04-17,Friday,Blueberry Muffin,3,3.2,9.6,Card
+1615,2026-04-17,Friday,Latte,2,4.5,9.0,Card
+1616,2026-04-17,Friday,Blueberry Muffin,3,3.2,9.6,Cash
+1617,2026-04-17,Friday,Latte,2,4.5,9.0,Mobile
+1618,2026-04-17,Friday,Cold Brew,1,4.8,4.8,Card
+1619,2026-04-18,Saturday,Blueberry Muffin,2,3.2,6.4,Card
+1620,2026-04-18,Saturday,Espresso,1,3.0,3.0,Cash
+1621,2026-04-18,Saturday,Espresso,2,3.0,6.0,Card
+1622,2026-04-18,Saturday,Espresso,2,3.0,6.0,Cash
+1623,2026-04-18,Saturday,Cold Brew,1,4.8,4.8,Card
+1624,2026-04-18,Saturday,Espresso,1,3.0,3.0,Cash
+1625,2026-04-18,Saturday,Cold Brew,2,4.8,9.6,Cash
+1626,2026-04-19,Sunday,Espresso,2,3.0,6.0,Cash
+1627,2026-04-19,Sunday,Cappuccino,3,4.2,12.6,Mobile
+1628,2026-04-19,Sunday,Latte,1,4.5,4.5,Card
+1629,2026-04-19,Sunday,Espresso,3,3.0,9.0,Cash
+1630,2026-04-19,Sunday,Cappuccino,2,4.2,8.4,Card
+1631,2026-04-19,Sunday,Latte,2,4.5,9.0,Mobile
+1632,2026-04-19,Sunday,Croissant,2,3.5,7.0,Card
+1633,2026-04-19,Sunday,Cold Brew,1,4.8,4.8,Card
+1634,2026-04-19,Sunday,Latte,1,4.5,4.5,Card
+1635,2026-04-19,Sunday,Cold Brew,2,4.8,9.6,Card
+1636,2026-04-20,Monday,Croissant,2,3.5,7.0,Mobile
+1637,2026-04-20,Monday,Croissant,1,3.5,3.5,Card
+1638,2026-04-20,Monday,Cappuccino,1,4.2,4.2,Mobile
+1639,2026-04-20,Monday,Blueberry Muffin,1,3.2,3.2,Card
+1640,2026-04-20,Monday,Blueberry Muffin,1,3.2,3.2,Card
+1641,2026-04-20,Monday,Cold Brew,1,4.8,4.8,Card
+1642,2026-04-20,Monday,Espresso,1,3.0,3.0,Cash
+1643,2026-04-21,Tuesday,Blueberry Muffin,1,3.2,3.2,Cash
+1644,2026-04-21,Tuesday,Cappuccino,2,4.2,8.4,Card
+1645,2026-04-21,Tuesday,Espresso,1,3.0,3.0,Mobile
+1646,2026-04-21,Tuesday,Croissant,3,3.5,10.5,Card
+1647,2026-04-21,Tuesday,Cold Brew,2,4.8,9.6,Card
+1648,2026-04-21,Tuesday,Latte,2,4.5,9.0,Mobile
+1649,2026-04-21,Tuesday,Cold Brew,1,4.8,4.8,Card
+1650,2026-04-22,Wednesday,Croissant,2,3.5,7.0,Card
+1651,2026-04-22,Wednesday,Cold Brew,2,4.8,9.6,Card
+1652,2026-04-22,Wednesday,Latte,3,4.5,13.5,Mobile
+1653,2026-04-22,Wednesday,Cappuccino,1,4.2,4.2,Card
+1654,2026-04-22,Wednesday,Cold Brew,1,4.8,4.8,Card
+1655,2026-04-22,Wednesday,Blueberry Muffin,3,3.2,9.6,Card
+1656,2026-04-23,Thursday,Cappuccino,1,4.2,4.2,Card
+1657,2026-04-23,Thursday,Cold Brew,1,4.8,4.8,Cash
+1658,2026-04-23,Thursday,Blueberry Muffin,2,3.2,6.4,Card
+1659,2026-04-24,Friday,Blueberry Muffin,3,3.2,9.6,Card
+1660,2026-04-24,Friday,Latte,1,4.5,4.5,Card
+1661,2026-04-24,Friday,Blueberry Muffin,1,3.2,3.2,Cash
+1662,2026-04-24,Friday,Blueberry Muffin,2,3.2,6.4,Mobile
+1663,2026-04-24,Friday,Cold Brew,3,4.8,14.4,Cash
+1664,2026-04-24,Friday,Latte,3,4.5,13.5,Card
+1665,2026-04-25,Saturday,Latte,1,4.5,4.5,Card
+1666,2026-04-25,Saturday,Cold Brew,1,4.8,4.8,Cash
+1667,2026-04-25,Saturday,Blueberry Muffin,2,3.2,6.4,Card
+1668,2026-04-25,Saturday,Cold Brew,2,4.8,9.6,Card
+1669,2026-04-25,Saturday,Espresso,1,3.0,3.0,Mobile
+1670,2026-04-25,Saturday,Cold Brew,3,4.8,14.4,Card
+1671,2026-04-26,Sunday,Latte,1,4.5,4.5,Card
+1672,2026-04-26,Sunday,Blueberry Muffin,2,3.2,6.4,Mobile
+1673,2026-04-26,Sunday,Cold Brew,2,4.8,9.6,Cash
+1674,2026-04-26,Sunday,Croissant,1,3.5,3.5,Cash
+1675,2026-04-26,Sunday,Espresso,1,3.0,3.0,Cash
+1676,2026-04-26,Sunday,Croissant,3,3.5,10.5,Card
+1677,2026-04-26,Sunday,Cappuccino,2,4.2,8.4,Cash
+1678,2026-04-27,Monday,Cold Brew,1,4.8,4.8,Mobile
+1679,2026-04-27,Monday,Cold Brew,3,4.8,14.4,Mobile
+1680,2026-04-27,Monday,Croissant,1,3.5,3.5,Mobile
+1681,2026-04-27,Monday,Espresso,3,3.0,9.0,Card
+1682,2026-04-27,Monday,Espresso,1,3.0,3.0,Cash
+1683,2026-04-27,Monday,Cold Brew,1,4.8,4.8,Card
+1684,2026-04-27,Monday,Espresso,1,3.0,3.0,Card
+1685,2026-04-28,Tuesday,Croissant,3,3.5,10.5,Mobile
+1686,2026-04-28,Tuesday,Espresso,2,3.0,6.0,Card
+1687,2026-04-28,Tuesday,Croissant,2,3.5,7.0,Mobile
+1688,2026-04-28,Tuesday,Cold Brew,1,4.8,4.8,Card
+1689,2026-04-28,Tuesday,Espresso,2,3.0,6.0,Card
+1690,2026-04-29,Wednesday,Cold Brew,3,4.8,14.4,Card
+1691,2026-04-29,Wednesday,Espresso,2,3.0,6.0,Card
+1692,2026-04-29,Wednesday,Cold Brew,2,4.8,9.6,Card
+1693,2026-04-29,Wednesday,Croissant,1,3.5,3.5,Card
+1694,2026-04-29,Wednesday,Cappuccino,2,4.2,8.4,Cash
+1695,2026-04-29,Wednesday,Croissant,1,3.5,3.5,Mobile
+1696,2026-04-30,Thursday,Croissant,1,3.5,3.5,Card
+1697,2026-04-30,Thursday,Cappuccino,1,4.2,4.2,Card
+1698,2026-04-30,Thursday,Cappuccino,3,4.2,12.6,Cash
+1699,2026-04-30,Thursday,Espresso,2,3.0,6.0,Cash
+1700,2026-04-30,Thursday,Cold Brew,2,4.8,9.6,Card
+1701,2026-04-30,Thursday,Cappuccino,1,4.2,4.2,Mobile
+1702,2026-04-30,Thursday,Espresso,1,3.0,3.0,Cash
+1703,2026-05-01,Friday,Latte,1,4.5,4.5,Cash
+1704,2026-05-01,Friday,Croissant,1,3.5,3.5,Cash
+1705,2026-05-01,Friday,Espresso,2,3.0,6.0,Card
+1706,2026-05-01,Friday,Latte,1,4.5,4.5,Card
+1707,2026-05-01,Friday,Croissant,2,3.5,7.0,Card
+1708,2026-05-01,Friday,Espresso,1,3.0,3.0,Mobile
+1709,2026-05-02,Saturday,Cold Brew,3,4.8,14.4,Card
+1710,2026-05-02,Saturday,Espresso,1,3.0,3.0,Cash
+1711,2026-05-02,Saturday,Cappuccino,1,4.2,4.2,Mobile
+1712,2026-05-02,Saturday,Latte,1,4.5,4.5,Card
+1713,2026-05-02,Saturday,Latte,2,4.5,9.0,Cash
+1714,2026-05-02,Saturday,Blueberry Muffin,2,3.2,6.4,Mobile
+1715,2026-05-03,Sunday,Croissant,3,3.5,10.5,Mobile
+1716,2026-05-03,Sunday,Latte,3,4.5,13.5,Card
+1717,2026-05-03,Sunday,Espresso,1,3.0,3.0,Card
+1718,2026-05-03,Sunday,Blueberry Muffin,1,3.2,3.2,Mobile
+1719,2026-05-03,Sunday,Cappuccino,2,4.2,8.4,Card
+1720,2026-05-03,Sunday,Espresso,1,3.0,3.0,Card
+1721,2026-05-04,Monday,Latte,1,4.5,4.5,Cash
+1722,2026-05-04,Monday,Latte,2,4.5,9.0,Card
+1723,2026-05-04,Monday,Latte,1,4.5,4.5,Mobile
+1724,2026-05-04,Monday,Latte,1,4.5,4.5,Card
+1725,2026-05-05,Tuesday,Latte,1,4.5,4.5,Cash
+1726,2026-05-05,Tuesday,Croissant,2,3.5,7.0,Mobile
+1727,2026-05-05,Tuesday,Blueberry Muffin,1,3.2,3.2,Mobile
+1728,2026-05-05,Tuesday,Espresso,1,3.0,3.0,Cash
+1729,2026-05-05,Tuesday,Cold Brew,2,4.8,9.6,Cash
+1730,2026-05-06,Wednesday,Cold Brew,2,4.8,9.6,Mobile
+1731,2026-05-06,Wednesday,Cappuccino,1,4.2,4.2,Card
+1732,2026-05-06,Wednesday,Cold Brew,4,4.8,19.2,Card
+1733,2026-05-06,Wednesday,Latte,1,4.5,4.5,Card
+1734,2026-05-06,Wednesday,Latte,2,4.5,9.0,Cash
+1735,2026-05-06,Wednesday,Blueberry Muffin,1,3.2,3.2,Mobile
+1736,2026-05-07,Thursday,Cold Brew,2,4.8,9.6,Card
+1737,2026-05-07,Thursday,Cold Brew,2,4.8,9.6,Cash
+1738,2026-05-07,Thursday,Cappuccino,2,4.2,8.4,Card
+1739,2026-05-08,Friday,Cappuccino,1,4.2,4.2,Card
+1740,2026-05-08,Friday,Blueberry Muffin,1,3.2,3.2,Card
+1741,2026-05-08,Friday,Blueberry Muffin,2,3.2,6.4,Card
+1742,2026-05-08,Friday,Cold Brew,2,4.8,9.6,Cash
+1743,2026-05-08,Friday,Cold Brew,3,4.8,14.4,Card
+1744,2026-05-09,Saturday,Latte,1,4.5,4.5,Cash
+1745,2026-05-09,Saturday,Espresso,1,3.0,3.0,Cash
+1746,2026-05-09,Saturday,Cold Brew,2,4.8,9.6,Cash
+1747,2026-05-09,Saturday,Cold Brew,3,4.8,14.4,Card
+1748,2026-05-09,Saturday,Cappuccino,2,4.2,8.4,Card
+1749,2026-05-09,Saturday,Blueberry Muffin,3,3.2,9.6,Card
+1750,2026-05-09,Saturday,Croissant,2,3.5,7.0,Cash
+1751,2026-05-10,Sunday,Espresso,1,3.0,3.0,Cash
+1752,2026-05-10,Sunday,Cold Brew,2,4.8,9.6,Card
+1753,2026-05-10,Sunday,Cappuccino,1,4.2,4.2,Mobile
+1754,2026-05-10,Sunday,Espresso,2,3.0,6.0,Card
+1755,2026-05-10,Sunday,Latte,3,4.5,13.5,Cash
+1756,2026-05-10,Sunday,Cappuccino,3,4.2,12.6,Card
+1757,2026-05-11,Monday,Croissant,1,3.5,3.5,Card
+1758,2026-05-11,Monday,Cold Brew,2,4.8,9.6,Cash
+1759,2026-05-11,Monday,Cappuccino,1,4.2,4.2,Mobile
+1760,2026-05-11,Monday,Latte,2,4.5,9.0,Card
+1761,2026-05-11,Monday,Espresso,2,3.0,6.0,Card
+1762,2026-05-11,Monday,Cappuccino,1,4.2,4.2,Card
+1763,2026-05-12,Tuesday,Cappuccino,2,4.2,8.4,Card
+1764,2026-05-12,Tuesday,Latte,2,4.5,9.0,Mobile
+1765,2026-05-12,Tuesday,Espresso,1,3.0,3.0,Card
+1766,2026-05-12,Tuesday,Cappuccino,2,4.2,8.4,Card
+1767,2026-05-13,Wednesday,Espresso,1,3.0,3.0,Card
+1768,2026-05-13,Wednesday,Latte,3,4.5,13.5,Mobile
+1769,2026-05-13,Wednesday,Blueberry Muffin,1,3.2,3.2,Cash
+1770,2026-05-13,Wednesday,Espresso,1,3.0,3.0,Mobile
+1771,2026-05-13,Wednesday,Latte,1,4.5,4.5,Mobile
+1772,2026-05-13,Wednesday,Cold Brew,2,4.8,9.6,Cash
+1773,2026-05-13,Wednesday,Cappuccino,1,4.2,4.2,Cash
+1774,2026-05-14,Thursday,Cappuccino,3,4.2,12.6,Cash
+1775,2026-05-14,Thursday,Croissant,2,3.5,7.0,Card
+1776,2026-05-14,Thursday,Espresso,2,3.0,6.0,Mobile
+1777,2026-05-15,Friday,Latte,1,4.5,4.5,Cash
+1778,2026-05-15,Friday,Blueberry Muffin,1,3.2,3.2,Cash
+1779,2026-05-15,Friday,Blueberry Muffin,2,3.2,6.4,Card
+1780,2026-05-15,Friday,Espresso,1,3.0,3.0,Mobile
+1781,2026-05-15,Friday,Cold Brew,3,4.8,14.4,Card
+1782,2026-05-15,Friday,Croissant,2,3.5,7.0,Card
+1783,2026-05-15,Friday,Latte,1,4.5,4.5,Card
+1784,2026-05-16,Saturday,Croissant,1,3.5,3.5,Card
+1785,2026-05-16,Saturday,Latte,1,4.5,4.5,Cash
+1786,2026-05-16,Saturday,Croissant,1,3.5,3.5,Card
+1787,2026-05-16,Saturday,Latte,3,4.5,13.5,Card
+1788,2026-05-16,Saturday,Espresso,1,3.0,3.0,Mobile
+1789,2026-05-16,Saturday,Croissant,1,3.5,3.5,Mobile
+1790,2026-05-16,Saturday,Latte,1,4.5,4.5,Card
+1791,2026-05-17,Sunday,Latte,1,4.5,4.5,Card
+1792,2026-05-17,Sunday,Cold Brew,3,4.8,14.4,Cash
+1793,2026-05-17,Sunday,Latte,1,4.5,4.5,Card
+1794,2026-05-17,Sunday,Cold Brew,2,4.8,9.6,Card
+1795,2026-05-17,Sunday,Cappuccino,1,4.2,4.2,Mobile
+1796,2026-05-17,Sunday,Blueberry Muffin,2,3.2,6.4,Card
+1797,2026-05-17,Sunday,Latte,3,4.5,13.5,Mobile
+1798,2026-05-18,Monday,Croissant,2,3.5,7.0,Card
+1799,2026-05-18,Monday,Cold Brew,2,4.8,9.6,Cash
+1800,2026-05-18,Monday,Espresso,2,3.0,6.0,Card
+1801,2026-05-18,Monday,Espresso,3,3.0,9.0,Mobile
+1802,2026-05-18,Monday,Croissant,1,3.5,3.5,Mobile
+1803,2026-05-18,Monday,Croissant,1,3.5,3.5,Cash
+1804,2026-05-19,Tuesday,Cappuccino,3,4.2,12.6,Cash
+1805,2026-05-19,Tuesday,Cappuccino,2,4.2,8.4,Card
+1806,2026-05-19,Tuesday,Espresso,1,3.0,3.0,Card
+1807,2026-05-19,Tuesday,Latte,1,4.5,4.5,Mobile
+1808,2026-05-19,Tuesday,Cappuccino,2,4.2,8.4,Card
+1809,2026-05-19,Tuesday,Cappuccino,1,4.2,4.2,Mobile
+1810,2026-05-19,Tuesday,Cold Brew,3,4.8,14.4,Card
+1811,2026-05-20,Wednesday,Latte,3,4.5,13.5,Cash
+1812,2026-05-20,Wednesday,Blueberry Muffin,2,3.2,6.4,Cash
+1813,2026-05-20,Wednesday,Blueberry Muffin,2,3.2,6.4,Card
+1814,2026-05-21,Thursday,Latte,1,4.5,4.5,Card
+1815,2026-05-21,Thursday,Croissant,1,3.5,3.5,Mobile
+1816,2026-05-21,Thursday,Cappuccino,1,4.2,4.2,Cash
+1817,2026-05-21,Thursday,Latte,1,4.5,4.5,Cash
+1818,2026-05-21,Thursday,Blueberry Muffin,1,3.2,3.2,Card
+1819,2026-05-21,Thursday,Latte,2,4.5,9.0,Cash
+1820,2026-05-21,Thursday,Latte,2,4.5,9.0,Card
+1821,2026-05-22,Friday,Latte,2,4.5,9.0,Card
+1822,2026-05-22,Friday,Espresso,2,3.0,6.0,Cash
+1823,2026-05-22,Friday,Espresso,1,3.0,3.0,Card
+1824,2026-05-22,Friday,Blueberry Muffin,2,3.2,6.4,Cash
+1825,2026-05-22,Friday,Cold Brew,3,4.8,14.4,Card
+1826,2026-05-22,Friday,Blueberry Muffin,2,3.2,6.4,Card
+1827,2026-05-23,Saturday,Blueberry Muffin,1,3.2,3.2,Mobile
+1828,2026-05-23,Saturday,Croissant,1,3.5,3.5,Mobile
+1829,2026-05-23,Saturday,Cold Brew,2,4.8,9.6,Card
+1830,2026-05-23,Saturday,Cappuccino,1,4.2,4.2,Card
+1831,2026-05-23,Saturday,Cappuccino,2,4.2,8.4,Mobile
+1832,2026-05-23,Saturday,Croissant,2,3.5,7.0,Card
+1833,2026-05-23,Saturday,Espresso,1,3.0,3.0,Card
+1834,2026-05-23,Saturday,Espresso,2,3.0,6.0,Cash
+1835,2026-05-23,Saturday,Cold Brew,2,4.8,9.6,Cash
+1836,2026-05-23,Saturday,Cappuccino,1,4.2,4.2,Card
+1837,2026-05-24,Sunday,Cappuccino,2,4.2,8.4,Card
+1838,2026-05-24,Sunday,Croissant,1,3.5,3.5,Mobile
+1839,2026-05-24,Sunday,Blueberry Muffin,1,3.2,3.2,Mobile
+1840,2026-05-24,Sunday,Cold Brew,2,4.8,9.6,Card
+1841,2026-05-24,Sunday,Croissant,1,3.5,3.5,Card
+1842,2026-05-24,Sunday,Cold Brew,2,4.8,9.6,Cash
+1843,2026-05-25,Monday,Blueberry Muffin,1,3.2,3.2,Cash
+1844,2026-05-25,Monday,Croissant,1,3.5,3.5,Mobile
+1845,2026-05-25,Monday,Espresso,3,3.0,9.0,Card
+1846,2026-05-25,Monday,Cold Brew,2,4.8,9.6,Card
+1847,2026-05-26,Tuesday,Croissant,2,3.5,7.0,Card
+1848,2026-05-26,Tuesday,Cold Brew,3,4.8,14.4,Card
+1849,2026-05-26,Tuesday,Cold Brew,2,4.8,9.6,Card
+1850,2026-05-26,Tuesday,Cold Brew,3,4.8,14.4,Mobile
+1851,2026-05-26,Tuesday,Espresso,3,3.0,9.0,Cash
+1852,2026-05-26,Tuesday,Espresso,1,3.0,3.0,Mobile
+1853,2026-05-27,Wednesday,Croissant,2,3.5,7.0,Mobile
+1854,2026-05-27,Wednesday,Blueberry Muffin,1,3.2,3.2,Card
+1855,2026-05-27,Wednesday,Blueberry Muffin,2,3.2,6.4,Mobile
+1856,2026-05-27,Wednesday,Cold Brew,2,4.8,9.6,Card
+1857,2026-05-27,Wednesday,Croissant,1,3.5,3.5,Card
+1858,2026-05-27,Wednesday,Cold Brew,3,4.8,14.4,Mobile
+1859,2026-05-27,Wednesday,Croissant,1,3.5,3.5,Card
+1860,2026-05-28,Thursday,Espresso,2,3.0,6.0,Card
+1861,2026-05-28,Thursday,Espresso,1,3.0,3.0,Mobile
+1862,2026-05-28,Thursday,Latte,1,4.5,4.5,Card
+1863,2026-05-28,Thursday,Espresso,2,3.0,6.0,Mobile
+1864,2026-05-28,Thursday,Espresso,2,3.0,6.0,Cash
+1865,2026-05-29,Friday,Croissant,2,3.5,7.0,Mobile
+1866,2026-05-29,Friday,Cold Brew,3,4.8,14.4,Cash
+1867,2026-05-29,Friday,Latte,2,4.5,9.0,Cash
+1868,2026-05-29,Friday,Cold Brew,2,4.8,9.6,Card
+1869,2026-05-29,Friday,Croissant,1,3.5,3.5,Card
+1870,2026-05-29,Friday,Cold Brew,2,4.8,9.6,Mobile
+1871,2026-05-29,Friday,Blueberry Muffin,2,3.2,6.4,Card
+1872,2026-05-30,Saturday,Cold Brew,3,4.8,14.4,Mobile
+1873,2026-05-30,Saturday,Cold Brew,3,4.8,14.4,Cash
+1874,2026-05-30,Saturday,Blueberry Muffin,2,3.2,6.4,Card
+1875,2026-05-30,Saturday,Cappuccino,1,4.2,4.2,Cash
+1876,2026-05-30,Saturday,Espresso,1,3.0,3.0,Cash
+1877,2026-05-30,Saturday,Croissant,1,3.5,3.5,Card
+1878,2026-05-30,Saturday,Blueberry Muffin,1,3.2,3.2,Cash
+1879,2026-05-31,Sunday,Cold Brew,4,4.8,19.2,Card
+1880,2026-05-31,Sunday,Croissant,1,3.5,3.5,Card
+1881,2026-05-31,Sunday,Croissant,1,3.5,3.5,Mobile
+1882,2026-05-31,Sunday,Cappuccino,1,4.2,4.2,Card
+1883,2026-05-31,Sunday,Espresso,2,3.0,6.0,Card
+1884,2026-05-31,Sunday,Blueberry Muffin,2,3.2,6.4,Card
+1885,2026-05-31,Sunday,Latte,1,4.5,4.5,Card
+1886,2026-05-31,Sunday,Espresso,2,3.0,6.0,Card
+1887,2026-05-31,Sunday,Croissant,1,3.5,3.5,Card
+1888,2026-05-31,Sunday,Cappuccino,1,4.2,4.2,Mobile
+1889,2026-06-01,Monday,Croissant,1,3.5,3.5,Card
+1890,2026-06-01,Monday,Croissant,1,3.5,3.5,Mobile
+1891,2026-06-01,Monday,Croissant,1,3.5,3.5,Card
+1892,2026-06-01,Monday,Cappuccino,2,4.2,8.4,Card
+1893,2026-06-01,Monday,Latte,1,4.5,4.5,Card
+1894,2026-06-01,Monday,Cappuccino,2,4.2,8.4,Mobile
+1895,2026-06-01,Monday,Cold Brew,3,4.8,14.4,Mobile
+1896,2026-06-02,Tuesday,Blueberry Muffin,1,3.2,3.2,Cash
+1897,2026-06-02,Tuesday,Cappuccino,3,4.2,12.6,Card
+1898,2026-06-02,Tuesday,Espresso,1,3.0,3.0,Card
+1899,2026-06-03,Wednesday,Espresso,3,3.0,9.0,Card
+1900,2026-06-03,Wednesday,Croissant,1,3.5,3.5,Cash
+1901,2026-06-03,Wednesday,Cappuccino,2,4.2,8.4,Mobile
+1902,2026-06-04,Thursday,Latte,1,4.5,4.5,Mobile
+1903,2026-06-04,Thursday,Croissant,1,3.5,3.5,Mobile
+1904,2026-06-04,Thursday,Latte,2,4.5,9.0,Card
+1905,2026-06-05,Friday,Cappuccino,1,4.2,4.2,Card
+1906,2026-06-05,Friday,Croissant,1,3.5,3.5,Cash
+1907,2026-06-05,Friday,Latte,2,4.5,9.0,Cash
+1908,2026-06-05,Friday,Cold Brew,3,4.8,14.4,Cash
+1909,2026-06-06,Saturday,Latte,1,4.5,4.5,Mobile
+1910,2026-06-06,Saturday,Blueberry Muffin,3,3.2,9.6,Card
+1911,2026-06-06,Saturday,Cold Brew,2,4.8,9.6,Mobile
+1912,2026-06-06,Saturday,Blueberry Muffin,2,3.2,6.4,Card
+1913,2026-06-06,Saturday,Cappuccino,1,4.2,4.2,Card
+1914,2026-06-06,Saturday,Cappuccino,1,4.2,4.2,Mobile
+1915,2026-06-06,Saturday,Cappuccino,1,4.2,4.2,Cash
+1916,2026-06-06,Saturday,Cold Brew,3,4.8,14.4,Cash
+1917,2026-06-06,Saturday,Latte,1,4.5,4.5,Mobile
+1918,2026-06-07,Sunday,Cold Brew,4,4.8,19.2,Card
+1919,2026-06-07,Sunday,Latte,2,4.5,9.0,Cash
+1920,2026-06-07,Sunday,Croissant,1,3.5,3.5,Mobile
+1921,2026-06-07,Sunday,Cappuccino,2,4.2,8.4,Cash
+1922,2026-06-07,Sunday,Espresso,1,3.0,3.0,Mobile
+1923,2026-06-07,Sunday,Latte,1,4.5,4.5,Card
+1924,2026-06-07,Sunday,Espresso,1,3.0,3.0,Card
+1925,2026-06-07,Sunday,Blueberry Muffin,1,3.2,3.2,Card
+1926,2026-06-08,Monday,Espresso,2,3.0,6.0,Card
+1927,2026-06-08,Monday,Croissant,2,3.5,7.0,Mobile
+1928,2026-06-08,Monday,Cappuccino,1,4.2,4.2,Cash
+1929,2026-06-08,Monday,Espresso,1,3.0,3.0,Mobile
+1930,2026-06-09,Tuesday,Blueberry Muffin,2,3.2,6.4,Card
+1931,2026-06-09,Tuesday,Espresso,2,3.0,6.0,Card
+1932,2026-06-09,Tuesday,Cappuccino,2,4.2,8.4,Card
+1933,2026-06-09,Tuesday,Blueberry Muffin,1,3.2,3.2,Mobile
+1934,2026-06-09,Tuesday,Croissant,1,3.5,3.5,Card
+1935,2026-06-09,Tuesday,Cold Brew,3,4.8,14.4,Card
+1936,2026-06-10,Wednesday,Latte,3,4.5,13.5,Card
+1937,2026-06-10,Wednesday,Croissant,1,3.5,3.5,Mobile
+1938,2026-06-10,Wednesday,Latte,3,4.5,13.5,Card
+1939,2026-06-10,Wednesday,Espresso,1,3.0,3.0,Mobile
+1940,2026-06-11,Thursday,Blueberry Muffin,1,3.2,3.2,Card
+1941,2026-06-11,Thursday,Espresso,1,3.0,3.0,Card
+1942,2026-06-11,Thursday,Latte,2,4.5,9.0,Cash
+1943,2026-06-12,Friday,Espresso,1,3.0,3.0,Card
+1944,2026-06-12,Friday,Blueberry Muffin,1,3.2,3.2,Card
+1945,2026-06-12,Friday,Cappuccino,1,4.2,4.2,Card
+1946,2026-06-12,Friday,Blueberry Muffin,2,3.2,6.4,Cash
+1947,2026-06-12,Friday,Espresso,2,3.0,6.0,Mobile
+1948,2026-06-12,Friday,Blueberry Muffin,3,3.2,9.6,Card
+1949,2026-06-12,Friday,Espresso,1,3.0,3.0,Card
+1950,2026-06-13,Saturday,Blueberry Muffin,3,3.2,9.6,Cash
+1951,2026-06-13,Saturday,Cold Brew,2,4.8,9.6,Mobile
+1952,2026-06-13,Saturday,Cappuccino,2,4.2,8.4,Cash
+1953,2026-06-13,Saturday,Blueberry Muffin,1,3.2,3.2,Card
+1954,2026-06-13,Saturday,Espresso,1,3.0,3.0,Cash
+1955,2026-06-13,Saturday,Croissant,3,3.5,10.5,Card
+1956,2026-06-13,Saturday,Blueberry Muffin,3,3.2,9.6,Card
+1957,2026-06-13,Saturday,Cold Brew,2,4.8,9.6,Card
+1958,2026-06-14,Sunday,Cappuccino,1,4.2,4.2,Card
+1959,2026-06-14,Sunday,Cold Brew,4,4.8,19.2,Card
+1960,2026-06-14,Sunday,Croissant,1,3.5,3.5,Card
+1961,2026-06-14,Sunday,Croissant,1,3.5,3.5,Mobile
+1962,2026-06-14,Sunday,Blueberry Muffin,2,3.2,6.4,Cash
+1963,2026-06-14,Sunday,Cold Brew,4,4.8,19.2,Cash
+1964,2026-06-14,Sunday,Latte,1,4.5,4.5,Cash
+1965,2026-06-14,Sunday,Latte,2,4.5,9.0,Card
+1966,2026-06-14,Sunday,Cappuccino,3,4.2,12.6,Card
+1967,2026-06-15,Monday,Espresso,1,3.0,3.0,Cash
+1968,2026-06-15,Monday,Blueberry Muffin,1,3.2,3.2,Mobile
+1969,2026-06-15,Monday,Blueberry Muffin,3,3.2,9.6,Mobile
+1970,2026-06-16,Tuesday,Cappuccino,1,4.2,4.2,Card
+1971,2026-06-16,Tuesday,Espresso,2,3.0,6.0,Mobile
+1972,2026-06-16,Tuesday,Espresso,3,3.0,9.0,Mobile
+1973,2026-06-16,Tuesday,Croissant,1,3.5,3.5,Card
+1974,2026-06-16,Tuesday,Cold Brew,4,4.8,19.2,Card
+1975,2026-06-16,Tuesday,Cold Brew,2,4.8,9.6,Card
+1976,2026-06-16,Tuesday,Blueberry Muffin,2,3.2,6.4,Cash
+1977,2026-06-17,Wednesday,Croissant,1,3.5,3.5,Card
+1978,2026-06-17,Wednesday,Croissant,1,3.5,3.5,Card
+1979,2026-06-17,Wednesday,Latte,1,4.5,4.5,Cash
+1980,2026-06-17,Wednesday,Espresso,2,3.0,6.0,Card
+1981,2026-06-18,Thursday,Blueberry Muffin,1,3.2,3.2,Card
+1982,2026-06-18,Thursday,Cappuccino,3,4.2,12.6,Mobile
+1983,2026-06-18,Thursday,Blueberry Muffin,2,3.2,6.4,Card
+1984,2026-06-18,Thursday,Blueberry Muffin,1,3.2,3.2,Card
+1985,2026-06-19,Friday,Blueberry Muffin,2,3.2,6.4,Card
+1986,2026-06-19,Friday,Blueberry Muffin,1,3.2,3.2,Cash
+1987,2026-06-19,Friday,Cappuccino,3,4.2,12.6,Card
+1988,2026-06-19,Friday,Croissant,2,3.5,7.0,Card
+1989,2026-06-19,Friday,Espresso,3,3.0,9.0,Card
+1990,2026-06-19,Friday,Croissant,2,3.5,7.0,Card
+1991,2026-06-19,Friday,Blueberry Muffin,3,3.2,9.6,Card
+1992,2026-06-20,Saturday,Cold Brew,3,4.8,14.4,Card
+1993,2026-06-20,Saturday,Latte,3,4.5,13.5,Cash
+1994,2026-06-20,Saturday,Latte,1,4.5,4.5,Mobile
+1995,2026-06-20,Saturday,Cappuccino,1,4.2,4.2,Card
+1996,2026-06-20,Saturday,Espresso,1,3.0,3.0,Card
+1997,2026-06-20,Saturday,Latte,3,4.5,13.5,Cash
+1998,2026-06-20,Saturday,Cold Brew,2,4.8,9.6,Card
+1999,2026-06-20,Saturday,Espresso,2,3.0,6.0,Mobile
+2000,2026-06-20,Saturday,Croissant,1,3.5,3.5,Cash
+2001,2026-06-20,Saturday,Cappuccino,2,4.2,8.4,Card
+2002,2026-06-21,Sunday,Latte,2,4.5,9.0,Mobile
+2003,2026-06-21,Sunday,Latte,3,4.5,13.5,Cash
+2004,2026-06-21,Sunday,Blueberry Muffin,2,3.2,6.4,Cash
+2005,2026-06-21,Sunday,Latte,3,4.5,13.5,Mobile
+2006,2026-06-21,Sunday,Cold Brew,3,4.8,14.4,Card
+2007,2026-06-21,Sunday,Croissant,1,3.5,3.5,Card
+2008,2026-06-22,Monday,Latte,3,4.5,13.5,Cash
+2009,2026-06-22,Monday,Blueberry Muffin,2,3.2,6.4,Cash
+2010,2026-06-22,Monday,Blueberry Muffin,1,3.2,3.2,Card
+2011,2026-06-22,Monday,Cappuccino,3,4.2,12.6,Card
+2012,2026-06-22,Monday,Latte,2,4.5,9.0,Card
+2013,2026-06-23,Tuesday,Espresso,1,3.0,3.0,Card
+2014,2026-06-23,Tuesday,Latte,3,4.5,13.5,Cash
+2015,2026-06-23,Tuesday,Blueberry Muffin,2,3.2,6.4,Cash
+2016,2026-06-23,Tuesday,Cold Brew,2,4.8,9.6,Cash
+2017,2026-06-23,Tuesday,Espresso,1,3.0,3.0,Cash
+2018,2026-06-24,Wednesday,Croissant,1,3.5,3.5,Cash
+2019,2026-06-24,Wednesday,Cappuccino,1,4.2,4.2,Card
+2020,2026-06-24,Wednesday,Latte,2,4.5,9.0,Mobile
+2021,2026-06-24,Wednesday,Latte,1,4.5,4.5,Mobile
+2022,2026-06-25,Thursday,Cold Brew,4,4.8,19.2,Card
+2023,2026-06-25,Thursday,Espresso,2,3.0,6.0,Card
+2024,2026-06-25,Thursday,Cappuccino,3,4.2,12.6,Card
+2025,2026-06-25,Thursday,Cappuccino,1,4.2,4.2,Mobile
+2026,2026-06-25,Thursday,Blueberry Muffin,2,3.2,6.4,Card
+2027,2026-06-25,Thursday,Latte,2,4.5,9.0,Mobile
+2028,2026-06-26,Friday,Cappuccino,3,4.2,12.6,Cash
+2029,2026-06-26,Friday,Latte,1,4.5,4.5,Mobile
+2030,2026-06-26,Friday,Cappuccino,1,4.2,4.2,Card
+2031,2026-06-26,Friday,Blueberry Muffin,1,3.2,3.2,Mobile
+2032,2026-06-27,Saturday,Latte,2,4.5,9.0,Card
+2033,2026-06-27,Saturday,Blueberry Muffin,1,3.2,3.2,Card
+2034,2026-06-27,Saturday,Cold Brew,2,4.8,9.6,Card
+2035,2026-06-27,Saturday,Cold Brew,3,4.8,14.4,Cash
+2036,2026-06-27,Saturday,Croissant,1,3.5,3.5,Mobile
+2037,2026-06-27,Saturday,Latte,2,4.5,9.0,Cash
+2038,2026-06-27,Saturday,Croissant,2,3.5,7.0,Mobile
+2039,2026-06-27,Saturday,Croissant,3,3.5,10.5,Card
+2040,2026-06-28,Sunday,Croissant,2,3.5,7.0,Card
+2041,2026-06-28,Sunday,Latte,3,4.5,13.5,Cash
+2042,2026-06-28,Sunday,Croissant,3,3.5,10.5,Cash
+2043,2026-06-28,Sunday,Croissant,2,3.5,7.0,Mobile
+2044,2026-06-28,Sunday,Espresso,2,3.0,6.0,Card
+2045,2026-06-28,Sunday,Espresso,1,3.0,3.0,Card
+2046,2026-06-28,Sunday,Cappuccino,1,4.2,4.2,Mobile
+2047,2026-06-28,Sunday,Blueberry Muffin,1,3.2,3.2,Card
+2048,2026-06-28,Sunday,Blueberry Muffin,2,3.2,6.4,Cash
+2049,2026-06-29,Monday,Croissant,2,3.5,7.0,Cash
+2050,2026-06-29,Monday,Croissant,1,3.5,3.5,Mobile
+2051,2026-06-29,Monday,Cold Brew,2,4.8,9.6,Card
+2052,2026-06-29,Monday,Cappuccino,1,4.2,4.2,Card
+2053,2026-06-29,Monday,Croissant,3,3.5,10.5,Card
+2054,2026-06-29,Monday,Cappuccino,1,4.2,4.2,Card
+2055,2026-06-29,Monday,Cappuccino,2,4.2,8.4,Cash
+2056,2026-06-30,Tuesday,Cappuccino,2,4.2,8.4,Mobile
+2057,2026-06-30,Tuesday,Cappuccino,2,4.2,8.4,Card
+2058,2026-06-30,Tuesday,Blueberry Muffin,2,3.2,6.4,Card
+2059,2026-06-30,Tuesday,Cold Brew,4,4.8,19.2,Card
+2060,2026-06-30,Tuesday,Cold Brew,2,4.8,9.6,Card
+2061,2026-06-30,Tuesday,Blueberry Muffin,3,3.2,9.6,Card
