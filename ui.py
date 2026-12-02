@@ -11,7 +11,8 @@ SAMPLE_NAME = "coffee_shop_sales.csv"
 
 # Credit shown at the top of the page and next to the chat header.
 AUTHOR_NAME = "Zabih Buda"
-AUTHOR_URL = "https://www.linkedin.com/in/zabih-ai/"  # LinkedIn profile URL; leave empty to show the name without a link
+AUTHOR_URL = "https://www.linkedin.com/in/zabih-ai/"  # LinkedIn; leave empty for no link
+GITHUB_URL = "https://github.com/ZabihBuda"  # leave empty to hide the GitHub link
 
 AVATARS = {"user": "🙂", "assistant": "✨"}
 
@@ -63,15 +64,21 @@ CSS = """
   font-size: .82rem; font-weight: 600; letter-spacing: .02em;
   border: 1px solid rgba(108,76,241,.20);
 }
-a.fc-pill, a.fc-credit { text-decoration: none; }
-a.fc-pill:hover { background: rgba(108,76,241,.16); }
+.fc-pill a, .fc-credit a { text-decoration: none; color: inherit; }
+.fc-pill a:hover, .fc-credit a:hover { color: var(--fc-accent-2); }
+.fc-credit b { font-size: inherit !important; }
+.fc-pill, .fc-credit { display: inline-flex; align-items: center; }
+.fc-pill a, .fc-credit a { display: inline-flex; align-items: center; }
+.fc-in { vertical-align: middle !important; }
+.fc-sep { opacity: .45; margin: 0 .45rem; }
+.fc-gh { display: inline-flex; align-items: center; gap: .3rem; }
+.fc-gh svg { width: 15px; height: 15px; fill: currentColor; vertical-align: -2px; }
 .fc-in {
   display: inline-grid; place-items: center; width: 16px; height: 16px; margin-left: .35rem;
   border-radius: 3px; background: #0A66C2; color: #fff; font-size: .62rem; font-weight: 800;
   vertical-align: -2px;
 }
 .fc-credit { margin-left: auto; font-size: .85rem; color: var(--fc-muted); }
-a.fc-credit:hover { color: var(--fc-accent); }
 .fc-hero h1 {
   font-size: clamp(2.2rem, 5.5vw, 3.6rem); line-height: 1.08;
   font-weight: 800; letter-spacing: -.03em; color: var(--fc-ink);
@@ -218,13 +225,29 @@ def hero(free_questions: int):
 """, unsafe_allow_html=True)
 
 
+GITHUB_ICON = ('<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 '
+               '8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37'
+               '-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08'
+               '.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64'
+               '-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 '
+               '1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 '
+               '2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 '
+               '1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>'
+               '</svg>')
+
+
 def credit(css_class: str, prefix: str) -> str:
-    """'Built by <name>' as a LinkedIn link, or plain text if no URL is set."""
-    text = f"{prefix}<b>{AUTHOR_NAME}</b>"
-    if not AUTHOR_URL:
-        return f'<span class="{css_class}">{text}</span>'
-    return (f'<a class="{css_class}" href="{AUTHOR_URL}" target="_blank" '
-            f'rel="noopener">{text}<span class="fc-in">in</span></a>')
+    """'Built by <name>' linking to LinkedIn, plus a GitHub link when set."""
+    name = f"<b>{AUTHOR_NAME}</b>"
+    if AUTHOR_URL:
+        name = (f'<a href="{AUTHOR_URL}" target="_blank" rel="noopener" title="LinkedIn">'
+                f'{name}<span class="fc-in">in</span></a>')
+    gh = ""
+    if GITHUB_URL:
+        gh = (f'<span class="fc-sep">·</span><a class="fc-gh" href="{GITHUB_URL}" '
+              f'target="_blank" rel="noopener" title="GitHub">{GITHUB_ICON}GitHub</a>')
+    # &nbsp; keeps the space before the name inside the flex layout.
+    return f'<span class="{css_class}">{prefix.rstrip()}&nbsp;{name}{gh}</span>'
 
 
 def mini_header():
