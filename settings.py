@@ -1,8 +1,8 @@
 """Settings for running the app locally or as a public website.
 
-Every setting is read from an environment variable. On Streamlit Community
-Cloud, top-level keys in the app's Secrets box become environment variables,
-so the same names work there. Locally they can go in `.env`.
+Every setting is read from an environment variable, or, if that's unset, from
+Streamlit's secrets (the Secrets box on Streamlit Community Cloud, or a local
+.streamlit/secrets.toml). Locally they can also go in `.env`.
 
 With PUBLIC_MODE off (the default), the app behaves like a private local tool:
 no question caps, audio allowed. Turn PUBLIC_MODE on for a public deployment.
@@ -15,16 +15,31 @@ from dotenv import load_dotenv
 load_dotenv()  # local .env, if present; hosted platforms set real env vars
 
 
-def _flag(name: str, default: bool) -> bool:
+def _get(name: str, default: str = "") -> str:
+    """An env var, else a top-level Streamlit secret, else the default."""
     value = os.environ.get(name)
-    if value is None or value.strip() == "":
+    if value is not None and value.strip() != "":
+        return value
+    try:
+        import streamlit as st
+
+        if name in st.secrets:
+            return str(st.secrets[name])
+    except Exception:  # no secrets file, or not running under Streamlit
+        pass
+    return default
+
+
+def _flag(name: str, default: bool) -> bool:
+    value = _get(name)
+    if value.strip() == "":
         return default
     return value.strip().lower() in {"1", "true", "yes", "on"}
 
 
 def _int(name: str, default: int) -> int:
     try:
-        return int(os.environ.get(name, default))
+        return int(_get(name, str(default)))
     except ValueError:
         return default
 
@@ -32,7 +47,7 @@ def _int(name: str, default: int) -> int:
 PUBLIC_MODE = _flag("PUBLIC_MODE", False)
 
 # Your own key. Leave it unset to require every visitor to bring their own.
-OWNER_KEY = os.environ.get("ANTHROPIC_API_KEY", "").strip()
+OWNER_KEY = _get("ANTHROPIC_API_KEY").strip()
 
 # Let visitors paste their own Anthropic API key (used only for their session,
 # never stored). Their questions don't count against the caps below.
@@ -58,5 +73,5 @@ ALLOW_AUDIO = _flag("ALLOW_AUDIO", not PUBLIC_MODE)
 FILE_RETENTION_HOURS = _int("FILE_RETENTION_HOURS", 0)  # 0 = sweep off
 
 # Model and effort, overridable without code changes.
-MODEL = os.environ.get("CLAUDE_MODEL", "claude-opus-5-5")
-EFFORT = os.environ.get("CLAUDE_EFFORT", "high")
+MODEL = _get("CLAUDE_MODEL", "claude-opus-5-5")
+EFFORT = _get("CLAUDE_EFFORT", "high")
