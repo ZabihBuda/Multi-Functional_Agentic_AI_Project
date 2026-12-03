@@ -7,6 +7,7 @@ and DEPLOY.md) to run it as a public website with usage caps and upload limits.
 """
 
 import datetime
+import importlib
 import os
 import threading
 
@@ -15,6 +16,12 @@ import streamlit as st
 
 import settings
 import ui
+
+# Streamlit re-runs this file on each interaction but keeps imported modules
+# cached. After a deploy that changes ui.py, the server could pair new app.py
+# with an old ui module (AttributeError: ui.features). Reloading the small,
+# side-effect-free ui module keeps the two in step without an app reboot.
+ui = importlib.reload(ui)
 from agent import format_answer, run_turn
 from file_handlers import AUDIO_EXTS, SUPPORTED, kind_of, to_blocks
 
