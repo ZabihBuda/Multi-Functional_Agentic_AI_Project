@@ -173,22 +173,22 @@ def add_file(client, name: str, data: bytes, size: int):
     if name in ss.loaded:
         return
     if len(ss.loaded) >= settings.MAX_FILES:
-        st.sidebar.warning(f"Skipped {name}: the limit is {settings.MAX_FILES} files. "
+        st.warning(f"Skipped {name}: the limit is {settings.MAX_FILES} files. "
                            "Click Start over to use different files.")
         ss.loaded[name] = "skipped"
         return
     if size > settings.MAX_FILE_MB * 1024 * 1024:
-        st.sidebar.warning(f"Skipped {name}: larger than {settings.MAX_FILE_MB} MB.")
+        st.warning(f"Skipped {name}: larger than {settings.MAX_FILE_MB} MB.")
         ss.loaded[name] = "too large"
         return
     if kind_of(name) == "audio" and not settings.ALLOW_AUDIO:
         ss.loaded[name] = "audio not available here"
         return
-    with st.sidebar.status(f"Preparing {name}…"):
+    with st.status(f"Preparing {name}…"):
         try:
             kind, blocks = to_blocks(client, name, data)
         except Exception as e:  # show the problem, keep the app running
-            st.sidebar.error(f"{name}: {e}")
+            st.error(f"{name}: {e}")
             ss.loaded[name] = "error"
             return
     ss.loaded[name] = kind
@@ -199,15 +199,13 @@ def add_file(client, name: str, data: bytes, size: int):
 KIND_ICONS = {"table": "📊", "text": "📝", "pdf": "📄", "image": "🖼️", "audio": "🎧"}
 
 
-def sidebar(client):
+def file_picker(client):
+    """The upload box. It sits on the main page, not the sidebar, because
+    phones hide the sidebar and visitors there couldn't find it."""
     ss = st.session_state
-    st.sidebar.markdown("### 📁 Your files")
-    if client is None:
-        st.sidebar.info("Paste an Anthropic API key above to start.")
-        return
     limits = f"Up to {settings.MAX_FILES} files, {settings.MAX_FILE_MB} MB each."
-    uploads = st.sidebar.file_uploader(
-        "CSV, Excel, text, PDF, images" + (" or audio" if settings.ALLOW_AUDIO else ""),
+    uploads = st.file_uploader(
+        "Upload CSV, Excel, text, PDF or images" + (" or audio" if settings.ALLOW_AUDIO else ""),
         type=allowed_types(),
         accept_multiple_files=True,
         help=limits,
@@ -215,6 +213,16 @@ def sidebar(client):
     )
     for f in uploads or []:
         add_file(client, f.name, f.getvalue(), f.size)
+
+
+def sidebar(client):
+    ss = st.session_state
+    st.sidebar.markdown("### 📁 Your files")
+    if client is None:
+        st.sidebar.info("Paste an Anthropic API key above to start.")
+        return
+    if not ss.loaded:
+        st.sidebar.caption("Nothing uploaded yet. Use the upload box on the page.")
     for name, kind in ss.loaded.items():
         icon = KIND_ICONS.get(kind, "⚠️")
         st.sidebar.markdown(f"{icon} **{name}** <span style='color:#8A84A3'>· {kind}</span>",
@@ -298,7 +306,6 @@ def main():
         ss.chat_owner = who
 
     ui.inject_css()
-    sidebar(client)
 
     # Read the question first (the input box is pinned to the bottom wherever
     # it's called) so the landing page can step aside as soon as one arrives.
@@ -308,6 +315,10 @@ def main():
 
     if not ss.chat and not question:
         ui.hero(settings.FREE_QUESTIONS_PER_SESSION if who == "owner" else 0)
+        if client is not None:
+            _, mid, _ = st.columns([1, 4, 1])
+            with mid:
+                file_picker(client)
         if client is not None and not ss.loaded:
             st.markdown('<div class="fc-section">No file handy? Try it on a sample '
                         'coffee shop sales sheet.</div>', unsafe_allow_html=True)
@@ -326,8 +337,13 @@ def main():
             if clicked:
                 ss.queued = clicked
                 st.rerun()
+        ui.features()
     else:
         ui.mini_header()
+        if client is not None:
+            with st.expander("📎 Add files", expanded=False):
+                file_picker(client)
+    sidebar(client)  # after the upload box, so its file list is current
     for role, text, images, sources in ss.chat:
         with st.chat_message(role, avatar=ui.AVATARS[role]):
             st.markdown(text)
