@@ -24,6 +24,7 @@ import ui
 # cached. After a deploy that changes ui.py, the server could pair new app.py
 # with an old ui module (AttributeError: ui.features). Reloading the small,
 # side-effect-free modules keeps the two in step without an app reboot.
+settings = importlib.reload(settings)
 ui = importlib.reload(ui)
 share = importlib.reload(share)
 stats = importlib.reload(stats)
@@ -329,9 +330,14 @@ def check_quota(who) -> str | None:
 
 
 def main():
-    if settings.STATS_KEY and st.query_params.get("stats") == settings.STATS_KEY:
-        stats.render()
-        return
+    asked_for_stats = st.query_params.get("stats")
+    if asked_for_stats:
+        key = settings.stats_key()
+        if key and asked_for_stats == key:
+            stats.render()
+            return
+        if not key:
+            st.info("The stats page is off. Add STATS_KEY to the app's Secrets to turn it on.")
     init_state()
     stats.record_once_per_session("visit")
     if settings.FILE_RETENTION_HOURS > 0:
