@@ -167,11 +167,15 @@ CSS = """
 /* Sidebar */
 [data-testid="stSidebar"] { background: linear-gradient(180deg, #F6F3FF 0%, #FBF7FD 100%); border-right: 1px solid var(--fc-line); }
 [data-testid="stFileUploaderDropzone"] { border-radius: 14px; border: 1.5px dashed #CBBFF7; background: #fff; }
+[data-testid="stFileUploader"] label p { font-weight: 600; color: var(--fc-ink); }
 
 @media (max-width: 640px) {
   .block-container { padding-left: 1rem; padding-right: 1rem; padding-top: 1rem; }
   .fc-arrow { display: none; }
   .fc-grid { grid-template-columns: 1fr; }
+  .fc-mini { flex-wrap: wrap; }
+  .fc-mini b { font-size: 1.1rem; }
+  .fc-credit { margin-left: 0; width: 100%; font-size: .8rem; }
   .fc-steps { flex-direction: column; align-items: flex-start; padding-left: .5rem; }
 }
 </style>
@@ -201,10 +205,6 @@ def hero(free_questions: int):
     badges = ["✓ No sign-up", "✓ Answers cite your files", "✓ Files deleted when you leave"]
     if free_questions > 0:
         badges.insert(0, f"✓ {free_questions} free questions")
-    cards = "".join(
-        f'<div class="fc-card"><div class="fc-icon">{icon}</div><h3>{title}</h3>'
-        f'<p>{body}</p><p class="fc-eg">{eg}</p></div>'
-        for icon, title, body, eg in FEATURES)
     st.markdown(f"""
 <div class="fc-hero">
   {credit("fc-pill", "👋 Built by ")}
@@ -213,10 +213,20 @@ def hero(free_questions: int):
   calculations and charts in seconds, with sources you can check.</p>
   <div class="fc-badges">{''.join(f'<span class="fc-badge">{b}</span>' for b in badges)}</div>
 </div>
+""", unsafe_allow_html=True)
+
+
+def features():
+    """Feature cards and the how-it-works strip, shown below the upload box."""
+    cards = "".join(
+        f'<div class="fc-card"><div class="fc-icon">{icon}</div><h3>{title}</h3>'
+        f'<p>{body}</p><p class="fc-eg">{eg}</p></div>'
+        for icon, title, body, eg in FEATURES)
+    st.markdown(f"""
 <div class="fc-grid">{cards}</div>
 <div class="fc-section">How it works</div>
 <div class="fc-steps">
-  <div class="fc-step"><span class="fc-num">1</span>Upload files in the sidebar</div>
+  <div class="fc-step"><span class="fc-num">1</span>Upload your files</div>
   <span class="fc-arrow">→</span>
   <div class="fc-step"><span class="fc-num">2</span>Ask a question below</div>
   <span class="fc-arrow">→</span>
