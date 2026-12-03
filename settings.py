@@ -66,6 +66,10 @@ MAX_QUESTION_CHARS = _int("MAX_QUESTION_CHARS", 2000 if PUBLIC_MODE else 100_000
 # Audio is transcribed on the web server's CPU, which is slow and memory-hungry
 # on free hosting. Off by default in public mode.
 ALLOW_AUDIO = _flag("ALLOW_AUDIO", not PUBLIC_MODE)
+# Keep public transcription small: only the first N seconds of each recording
+# (0 = no limit), with a small speech model.
+AUDIO_MAX_SECONDS = _int("AUDIO_MAX_SECONDS", 180 if PUBLIC_MODE else 0)
+WHISPER_MODEL = _get("WHISPER_MODEL", "base")
 
 # Delete files the app uploaded to Anthropic's Files API once they're older
 # than this many hours, sweeping the owner key's whole workspace. Only turn
@@ -88,3 +92,6 @@ def stats_key() -> str:
 
 # Show the "Need this for your business?" card after this many questions (0 = never).
 HIRE_CARD_AFTER = _int("HIRE_CARD_AFTER", 3)
+
+# Where "Book a call" buttons go. Defaults to the LinkedIn profile in ui.py.
+BOOKING_URL = _get("BOOKING_URL").strip()

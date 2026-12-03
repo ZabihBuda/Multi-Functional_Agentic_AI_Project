@@ -38,27 +38,44 @@ def _upload(client, name: str, data: bytes, mime: str) -> str:
     return client.files.upload(file=(name, data, mime)).id
 
 
-def transcribe(name: str, data: bytes) -> str:
-    """Speech-to-text with faster-whisper, run locally (Claude has no audio input)."""
-    try:
+_whisper_models = {}
+
+
+def _whisper(size: str):
+    """Load the speech model once per server, not once per file."""
+    if size not in _whisper_models:
         from faster_whisper import WhisperModel
+        _whisper_models[size] = WhisperModel(size, device="cpu", compute_type="int8",
+                                             cpu_threads=2)
+    return _whisper_models[size]
+
+
+def transcribe(name: str, data: bytes, max_seconds: int = 0, model_size: str = "base") -> str:
+    """Speech-to-text with faster-whisper, run locally (Claude has no audio input).
+
+    With max_seconds set, only the first max_seconds of audio are transcribed,
+    which keeps a small public server responsive.
+    """
+    try:
+        from faster_whisper import decode_audio
     except ImportError as e:
         raise RuntimeError(
             "Audio needs the optional 'faster-whisper' package: pip install faster-whisper"
         ) from e
-    import tempfile
+    import io
 
-    with tempfile.NamedTemporaryFile(suffix=Path(name).suffix) as tmp:
-        tmp.write(data)
-        tmp.flush()
-        model = WhisperModel("base", device="cpu", compute_type="int8")
-        segments, _ = model.transcribe(tmp.name)
-        return "\n".join(
-            f"[{s.start:6.1f}s] {s.text.strip()}" for s in segments
-        )
+    audio = decode_audio(io.BytesIO(data), sampling_rate=16000)
+    note = ""
+    if max_seconds and len(audio) > max_seconds * 16000:
+        audio = audio[: max_seconds * 16000]
+        note = (f"[Only the first {max_seconds // 60} min {max_seconds % 60:02d} s "
+                "were transcribed on this site.]\n")
+    segments, _ = _whisper(model_size).transcribe(audio, beam_size=1, vad_filter=True)
+    return note + "\n".join(f"[{s.start:6.1f}s] {s.text.strip()}" for s in segments)
 
 
-def to_blocks(client, name: str, data: bytes) -> tuple[str, list[dict]]:
+def to_blocks(client, name: str, data: bytes, audio_max_seconds: int = 0,
+              whisper_model: str = "base") -> tuple[str, list[dict]]:
     """Return (kind, content blocks) for one uploaded file."""
     kind = kind_of(name)
     if kind == "table":
@@ -82,7 +99,7 @@ def to_blocks(client, name: str, data: bytes) -> tuple[str, list[dict]]:
                                                "name; say if any part is unreadable):"},
                       {"type": "image", "source": {"type": "file", "file_id": file_id}}]
     if kind == "audio":
-        transcript = transcribe(name, data)
+        transcript = transcribe(name, data, audio_max_seconds, whisper_model)
         return kind, [{"type": "document", "title": f"Transcript of {name}",
                        "context": ("Automatic speech-to-text transcript with timestamps "
                                    "in seconds. It may contain recognition errors."),

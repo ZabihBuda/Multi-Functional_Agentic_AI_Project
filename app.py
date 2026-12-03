@@ -18,6 +18,7 @@ import streamlit as st
 import settings
 import share
 import stats
+import tables
 import ui
 
 # Streamlit re-runs this file on each interaction but keeps imported modules
@@ -28,7 +29,8 @@ settings = importlib.reload(settings)
 ui = importlib.reload(ui)
 share = importlib.reload(share)
 stats = importlib.reload(stats)
-from agent import format_answer, run_turn
+tables = importlib.reload(tables)
+from agent import OVERVIEW_QUESTION, format_answer, run_turn, split_suggestions
 from file_handlers import AUDIO_EXTS, SUPPORTED, kind_of, to_blocks
 
 st.set_page_config(page_title="Chat with your files · Ask your files anything",
@@ -197,9 +199,15 @@ def add_file(client, name: str, data: bytes, size: int, sample: bool = False):
     if kind_of(name) == "audio" and not settings.ALLOW_AUDIO:
         ss.loaded[name] = "audio not available here"
         return
-    with st.status(f"Preparing {name}…"):
+    label = f"Preparing {name}…"
+    if kind_of(name) == "audio":
+        label = f"Transcribing {name}" + (
+            f" (first {settings.AUDIO_MAX_SECONDS // 60} min)…" if settings.AUDIO_MAX_SECONDS
+            else "…")
+    with st.status(label):
         try:
-            kind, blocks = to_blocks(client, name, data)
+            kind, blocks = to_blocks(client, name, data, settings.AUDIO_MAX_SECONDS,
+                                     settings.WHISPER_MODEL)
         except Exception as e:  # show the problem, keep the app running
             st.error(f"{name}: {e}")
             ss.loaded[name] = "error"
@@ -209,6 +217,7 @@ def add_file(client, name: str, data: bytes, size: int, sample: bool = False):
     ss.file_ids.extend(file_ids_in(blocks))
     if not sample:
         ss.prompt_key = None  # their own file: offer general questions
+        ss.want_overview = True
         stats.record("upload")
 
 
@@ -229,6 +238,39 @@ def file_picker(client):
     )
     for f in uploads or []:
         add_file(client, f.name, f.getvalue(), f.size)
+    if ss.pop("want_overview", False):
+        ss.queued_overview = True  # next run asks for an overview of the new file(s)
+        st.rerun()
+
+
+def language_picker():
+    # Kept in our own session key (not the widget's), so the choice survives the
+    # picker moving between the landing page and the chat view.
+    ss = st.session_state
+    current = ss.get("lang_choice", ui.LANGUAGES[0])
+    ss.lang_choice = st.selectbox("🌐 Answer language", ui.LANGUAGES,
+                                  index=ui.LANGUAGES.index(current),
+                                  help="Auto answers in the language you ask in.")
+
+
+def answer_language():
+    lang = st.session_state.get("lang_choice") or ui.LANGUAGES[0]
+    return None if lang == ui.LANGUAGES[0] else lang
+
+
+def real_files():
+    return [n for n, k in st.session_state.loaded.items()
+            if k not in ("skipped", "too large", "error", "audio not available here")]
+
+
+def table_download(text: str, key: str):
+    found = tables.find_tables(text)
+    if found:
+        st.download_button(
+            "📊 Download table as spreadsheet" if len(found) == 1
+            else f"📊 Download {len(found)} tables as a spreadsheet",
+            tables.to_xlsx(found), file_name="answer-tables.xlsx", key=key,
+            mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
 
 
 def sidebar(client):
@@ -313,10 +355,19 @@ def quota_note(who):
                   if settings.ALLOW_VISITOR_KEYS else ""))
 
 
-def check_quota(who) -> str | None:
-    """Return a message explaining why this question can't run, or None."""
+MAX_FREE_OVERVIEWS = 3  # automatic overviews per session that don't use a free question
+
+
+def check_quota(who, overview: bool = False) -> str | None:
+    """Return a message explaining why this question can't run, or None.
+
+    The automatic overview after an upload doesn't use one of the visitor's free
+    questions, but it does count toward the site's daily cap.
+    """
     if who != "owner":
         return None
+    if overview and st.session_state.get("overviews", 0) >= MAX_FREE_OVERVIEWS:
+        return "No more free overviews in this session."
     if (settings.FREE_QUESTIONS_PER_SESSION > 0
             and st.session_state.free_used >= settings.FREE_QUESTIONS_PER_SESSION):
         return ("You've used the free questions for this session."
@@ -361,6 +412,9 @@ def main():
     typed = st.chat_input("Ask about your files…", max_chars=settings.MAX_QUESTION_CHARS,
                           disabled=client is None)
     question = typed or ss.pop("queued", None)
+    overview = False
+    if not question and ss.pop("queued_overview", False) and client is not None:
+        question, overview = OVERVIEW_QUESTION, True
 
     if not ss.chat and not question:
         ui.hero(settings.FREE_QUESTIONS_PER_SESSION if who == "owner" else 0)
@@ -368,6 +422,7 @@ def main():
             _, mid, _ = st.columns([1, 4, 1])
             with mid:
                 file_picker(client)
+                language_picker()
         if client is not None and not ss.loaded:
             st.markdown('<div class="fc-section">No file handy? Try a sample '
                         '(made-up data):</div>', unsafe_allow_html=True)
@@ -385,24 +440,37 @@ def main():
         elif client is not None:
             st.markdown('<div class="fc-section">Try asking</div>', unsafe_allow_html=True)
             chosen = next((x for x in ui.SAMPLES if x["key"] == ss.get("prompt_key")), None)
-            prompts = chosen["prompts"] if chosen else ui.GENERIC_PROMPTS
+            if len(real_files()) >= 2:
+                prompts = ui.COMPARE_PROMPTS
+            else:
+                prompts = chosen["prompts"] if chosen else ui.GENERIC_PROMPTS
             clicked = ui.prompt_buttons(prompts, "suggest")
             if clicked:
                 ss.queued = clicked
                 st.rerun()
-        ui.features()
+        ui.features(settings.ALLOW_AUDIO)
+        ui.business(settings.BOOKING_URL or ui.AUTHOR_URL or settings.SITE_URL)
     else:
         ui.mini_header()
         if client is not None:
-            with st.expander("📎 Add files", expanded=False):
+            with st.expander("📎 Add files  ·  🌐 Language", expanded=False):
                 file_picker(client)
+                language_picker()
     sidebar(client)  # after the upload box, so its file list is current
-    for role, text, images, sources in ss.chat:
+    for i, (role, text, images, sources) in enumerate(ss.chat):
         with st.chat_message(role, avatar=ui.AVATARS[role]):
             st.markdown(text)
             for img in images:
                 st.image(img)
             show_sources(sources)
+            if role == "assistant":
+                table_download(text, f"xlsx_{i}")
+    if ss.get("suggestions") and not question:
+        st.markdown('<div class="fc-section">Try asking</div>', unsafe_allow_html=True)
+        clicked = ui.prompt_buttons(ss.suggestions, "overview_q")
+        if clicked:
+            ss.queued = clicked
+            st.rerun()
 
     if client is None:
         st.info("This site needs an Anthropic API key. Add yours in the sidebar.")
@@ -412,15 +480,19 @@ def main():
     if not question:
         chat_footer()
         return
-    blocked = check_quota(who)
+    blocked = check_quota(who, overview)
     if blocked:
-        st.warning(blocked)
+        if not overview:
+            st.warning(blocked)
+        chat_footer()
         return
+    ss.suggestions = []
     ss.chat_owner = who
 
+    shown = "📋 Give me a quick overview of my file(s)" if overview else question
     with st.chat_message("user", avatar=ui.AVATARS["user"]):
-        st.markdown(question)
-    ss.chat.append(("user", question, [], []))
+        st.markdown(shown)
+    ss.chat.append(("user", shown, [], []))
     # Newly uploaded files ride along with this question, once.
     history_len = len(ss.messages)
     ss.messages.append({"role": "user",
@@ -440,7 +512,8 @@ def main():
         try:
             ss.container_id, file_ids, stop, blocks = run_turn(
                 client, ss.messages, ss.container_id,
-                on_text=on_text, on_status=lambda s: status.caption(s))
+                on_text=on_text, on_status=lambda s: status.caption(s),
+                language=answer_language())
         except anthropic.AuthenticationError:
             del ss.messages[history_len:]  # drop the failed turn so history stays valid
             ss.chat.pop()
@@ -459,19 +532,26 @@ def main():
             st.error("Claude couldn't answer just now. Please try again in a moment."
                      if settings.PUBLIC_MODE else f"Claude API error: {e}")
             return
-        if who == "owner":
+        if who == "owner" and not overview:
             ss.free_used += 1
+        if overview:
+            ss.overviews = ss.get("overviews", 0) + 1
         ss.file_ids.extend(file_ids)
         status.empty()
         answer, sources = format_answer(blocks)
         answer = answer or "".join(parts) or "_(no text answer)_"
         if stop == "refusal":
             answer += "\n\n_Claude declined to answer this one._"
+        if overview:
+            answer, ss.suggestions = split_suggestions(answer)
         box.markdown(answer)
         images = show_images(client, file_ids)
         show_sources(sources)
+        table_download(answer, f"xlsx_{len(ss.chat)}")
     ss.chat.append(("assistant", answer, images, sources))
     stats.record("question")
+    if overview and ss.suggestions:
+        st.rerun()  # redraw so the suggested-question buttons appear under the overview
     chat_footer()
 
 

@@ -58,6 +58,20 @@ Before you answer
 output, and remove or correct anything you can't trace back to them.
 - If you're unsure about part of the answer, say so in one sentence and why.
 
+Comparing files
+- When the user asks to compare files, or two or more files cover the same \
+kind of thing, line them up: a short summary of the key differences first, then \
+a side-by-side markdown table (one column per file) for the items that differ, \
+then anything present in only one file. Name each file in the table header.
+
+Tables in answers
+- When an answer lists several items with the same fields, give it as a \
+markdown table, so the user can download it as a spreadsheet.
+
+Language
+- Answer in the language of the user's question unless told otherwise below. \
+Keep file names, numbers and quoted passages as they appear in the files.
+
 Style
 - Lead with the answer and keep it short, then give the supporting source and method.
 
@@ -74,7 +88,7 @@ TOOLS = [{"type": "code_execution_20260521", "name": "code_execution"}]
 
 
 def run_turn(client: anthropic.Anthropic, messages: list, container_id: str | None,
-             on_text=lambda t: None, on_status=lambda s: None):
+             on_text=lambda t: None, on_status=lambda s: None, language: str | None = None):
     """Run one assistant turn, resuming server-side pauses.
 
     Appends the assistant message(s) to `messages` and returns
@@ -88,7 +102,8 @@ def run_turn(client: anthropic.Anthropic, messages: list, container_id: str | No
         kwargs = dict(
             model=MODEL,
             max_tokens=64000,
-            system=SYSTEM,
+            system=SYSTEM + (f"\n\nAlways write your answer in {language}, whatever "
+                             "language the question or files are in." if language else ""),
             messages=messages,
             tools=TOOLS,
             thinking={"type": "adaptive"},
@@ -167,3 +182,28 @@ def _location(citation) -> str:
         first, last = citation.start_page_number, citation.end_page_number - 1
         return f"p. {first}" if last <= first else f"pp. {first}-{last}"
     return ""
+
+
+OVERVIEW_QUESTION = (
+    "Give me a quick overview of the file(s) I just uploaded: in 2-4 sentences, "
+    "what each one is and what it contains (for tables: rows, columns and the "
+    "period covered). Then write a line 'Suggested questions:' followed by exactly "
+    "3 numbered, specific questions I could ask about these exact files, each "
+    "under 12 words. Keep that heading in English exactly as written, even if "
+    "you answer in another language. No other text after the questions."
+)
+
+
+def split_suggestions(answer: str) -> tuple[str, list[str]]:
+    """Pull the 'Suggested questions' list off the end of an overview answer."""
+    import re
+
+    m = re.search(r"\n\**\s*suggested questions\s*:?\**\s*:?\s*\n", answer, re.I)
+    if not m:
+        return answer, []
+    questions = []
+    for line in answer[m.end():].splitlines():
+        q = re.sub(r"^\s*(?:[-*•]|\d+[.)])\s*", "", line).strip().strip("*").strip()
+        if q:
+            questions.append(q)
+    return answer[:m.start()].rstrip(), questions[:3]

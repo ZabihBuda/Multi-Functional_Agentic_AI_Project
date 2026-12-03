@@ -3,5 +3,5 @@ streamlit>=1.40
 python-dotenv>=1.0
 openpyxl>=3.1
 markdown>=3.5
-# Optional: only needed for audio files (local speech-to-text)
-# faster-whisper>=1.0
+# Audio files (local speech-to-text). Turn on with ALLOW_AUDIO=1.
+faster-whisper>=1.0
