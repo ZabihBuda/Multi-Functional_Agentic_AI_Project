@@ -4,10 +4,33 @@ Kept apart from app.py so the chat logic stays easy to read. Everything here
 is presentation only; it never touches keys, quotas or files.
 """
 
+import html
+
 import streamlit as st
 
-SAMPLE_PATH = "samples/coffee_shop_sales.csv"
-SAMPLE_NAME = "coffee_shop_sales.csv"
+# One-click demo files (all made-up data) and the questions offered for each.
+SAMPLES = [
+    {"key": "sales", "label": "☕ Sales spreadsheet", "path": "samples/coffee_shop_sales.csv",
+     "prompts": ["Which product earned the most, and how much?",
+                 "Chart monthly revenue from January to June",
+                 "Do weekends sell more than weekdays?",
+                 "Did cold brew sales change as summer arrived?"]},
+    {"key": "invoice", "label": "🧾 Invoice PDF", "path": "samples/invoice_northwind_design.pdf",
+     "prompts": ["What's the total due, and when is it due?",
+                 "List every line item with its amount",
+                 "What happens if I pay late?",
+                 "Do the line items add up to the total?"]},
+    {"key": "resume", "label": "📄 Résumé", "path": "samples/resume_alex_rivera.pdf",
+     "prompts": ["Summarize this candidate in 3 bullet points",
+                 "How many years of experience, and where?",
+                 "Is this person a fit for a Power BI analyst role?",
+                 "Write 5 interview questions for this candidate"]},
+    {"key": "receipt", "label": "📸 Receipt photo", "path": "samples/receipt_photo.jpg",
+     "prompts": ["Turn this receipt into a table",
+                 "What was the most expensive item?",
+                 "How much tax was paid, and at what rate?",
+                 "Chart my spending by item"]},
+]
 
 # Credit shown at the top of the page and next to the chat header.
 AUTHOR_NAME = "Zabih Buda"
@@ -15,14 +38,6 @@ AUTHOR_URL = "https://www.linkedin.com/in/zabih-ai/"  # LinkedIn; leave empty fo
 GITHUB_URL = "https://github.com/ZabihBuda"  # leave empty to hide the GitHub link
 
 AVATARS = {"user": "🙂", "assistant": "✨"}
-
-# Shown as one-click questions once the sample is loaded.
-SAMPLE_PROMPTS = [
-    "Which product earned the most, and how much?",
-    "Chart monthly revenue from January to June",
-    "Do weekends sell more than weekdays?",
-    "Did cold brew sales change as summer arrived?",
-]
 
 # Shown once the visitor has loaded files of their own.
 GENERIC_PROMPTS = [
@@ -169,6 +184,31 @@ CSS = """
 [data-testid="stFileUploaderDropzone"] { border-radius: 14px; border: 1.5px dashed #CBBFF7; background: #fff; }
 [data-testid="stFileUploader"] label p { font-weight: 600; color: var(--fc-ink); }
 
+/* ---------- sources ---------- */
+.fc-src { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin: .5rem 0 .2rem; }
+.fc-src-lbl { font-size: .8rem; font-weight: 700; color: var(--fc-muted); margin-right: .1rem; }
+.fc-chip {
+  font-size: .8rem; color: var(--fc-accent); background: rgba(108,76,241,.08);
+  border: 1px solid rgba(108,76,241,.18); border-radius: 999px; padding: .15rem .6rem;
+}
+
+/* ---------- hire-me card ---------- */
+.fc-hire {
+  margin: 1rem 0; padding: 1.2rem 1.3rem; border-radius: 18px; color: #fff;
+  background: linear-gradient(120deg, #5B3FE0, #B83FC4 60%, #E0479E);
+  box-shadow: 0 14px 30px -16px rgba(108,76,241,.7);
+}
+.fc-hire h3 { color: #fff; margin: 0 0 .35rem; padding: 0; font-size: 1.2rem; }
+.fc-hire p { margin: 0 0 .9rem; opacity: .95; line-height: 1.5; }
+.fc-hire a {
+  display: inline-block; margin: 0 .5rem .4rem 0; padding: .5rem 1rem; border-radius: 999px;
+  background: #fff; color: #5B3FE0 !important; font-weight: 700; text-decoration: none; font-size: .92rem;
+}
+.fc-hire a.fc-ghost { background: rgba(255,255,255,.14); color: #fff !important; border: 1px solid rgba(255,255,255,.5); }
+
+/* Share row link buttons match the theme. */
+.stLinkButton a, .stDownloadButton button { border-radius: 999px !important; }
+
 @media (max-width: 640px) {
   .block-container { padding-left: 1rem; padding-right: 1rem; padding-top: 1rem; }
   .fc-arrow { display: none; }
@@ -264,6 +304,34 @@ def mini_header():
     st.markdown('<div class="fc-mini"><span class="fc-logo">💬</span>'
                 '<b>Chat with your files</b>' + credit("fc-credit", "Built by ") + '</div>',
                 unsafe_allow_html=True)
+
+
+def sources_strip(sources):
+    """Compact chips naming where an answer came from, above the quote details."""
+    if not sources:
+        return
+    chips = "".join(
+        f'<span class="fc-chip">[{s["number"]}] {html.escape(s["title"])}'
+        f'{" · " + html.escape(s["location"]) if s["location"] else ""}</span>'
+        for s in sources)
+    st.markdown(f'<div class="fc-src"><span class="fc-src-lbl">📎 Sources</span>{chips}</div>',
+                unsafe_allow_html=True)
+
+
+def hire_card():
+    links = ""
+    if AUTHOR_URL:
+        links += f'<a href="{AUTHOR_URL}" target="_blank" rel="noopener">💬 Message me on LinkedIn</a>'
+    if GITHUB_URL:
+        links += (f'<a class="fc-ghost" href="{GITHUB_URL}" target="_blank" rel="noopener">'
+                  'See my work on GitHub</a>')
+    st.markdown(f"""
+<div class="fc-hire">
+  <h3>Need this for your business?</h3>
+  <p>I'm {AUTHOR_NAME}. I build custom AI assistants like this one that work on your own
+  documents and data: invoices, reports, contracts, spreadsheets. Tell me what you need.</p>
+  {links}
+</div>""", unsafe_allow_html=True)
 
 
 def prompt_buttons(prompts, key_prefix: str):

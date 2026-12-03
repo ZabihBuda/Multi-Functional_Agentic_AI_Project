@@ -10,18 +10,23 @@ import datetime
 import importlib
 import os
 import threading
+import urllib.parse
 
 import anthropic
 import streamlit as st
 
 import settings
+import share
+import stats
 import ui
 
 # Streamlit re-runs this file on each interaction but keeps imported modules
 # cached. After a deploy that changes ui.py, the server could pair new app.py
 # with an old ui module (AttributeError: ui.features). Reloading the small,
-# side-effect-free ui module keeps the two in step without an app reboot.
+# side-effect-free modules keeps the two in step without an app reboot.
 ui = importlib.reload(ui)
+share = importlib.reload(share)
+stats = importlib.reload(stats)
 from agent import format_answer, run_turn
 from file_handlers import AUDIO_EXTS, SUPPORTED, kind_of, to_blocks
 
@@ -146,7 +151,7 @@ def reset_chat(client):
     if client is not None:
         delete_files(client, ss.file_ids)
     for key in ("messages", "chat", "pending", "loaded", "container_id",
-                "file_ids", "chat_owner"):
+                "file_ids", "chat_owner", "prompt_key"):
         ss.pop(key, None)
     ss.uploader_round = ss.get("uploader_round", 0) + 1  # clears the uploader widget
 
@@ -174,7 +179,7 @@ def allowed_types():
     return [e.lstrip(".") for e in exts]
 
 
-def add_file(client, name: str, data: bytes, size: int):
+def add_file(client, name: str, data: bytes, size: int, sample: bool = False):
     """Check one file against the limits and queue it for the next question."""
     ss = st.session_state
     if name in ss.loaded:
@@ -201,6 +206,9 @@ def add_file(client, name: str, data: bytes, size: int):
     ss.loaded[name] = kind
     ss.pending.extend(blocks)
     ss.file_ids.extend(file_ids_in(blocks))
+    if not sample:
+        ss.prompt_key = None  # their own file: offer general questions
+        stats.record("upload")
 
 
 KIND_ICONS = {"table": "📊", "text": "📝", "pdf": "📄", "image": "🖼️", "audio": "🎧"}
@@ -264,11 +272,35 @@ def show_sources(sources):
     """List the passages behind the [n] markers in an answer."""
     if not sources:
         return
-    with st.expander(f"Sources ({len(sources)})"):
+    ui.sources_strip(sources)
+    with st.expander("Show the quoted passages"):
         for s in sources:
             where = f", {s['location']}" if s["location"] else ""
             quote = s["quote"].replace("\n", " ")
             st.markdown(f"**[{s['number']}] {s['title']}{where}**\n\n> {quote}")
+
+
+def chat_footer():
+    """Below the chat: the hire-me card (after a few questions) and share buttons."""
+    ss = st.session_state
+    if not ss.chat:
+        return
+    asked = sum(1 for role, *_ in ss.chat if role == "user")
+    if settings.HIRE_CARD_AFTER and asked >= settings.HIRE_CARD_AFTER:
+        ui.hire_card()
+    page = share.chat_html(ss.chat, [n for n, k in ss.loaded.items()
+                                     if k not in ("skipped", "too large", "error")],
+                           settings.SITE_URL, ui.AUTHOR_NAME, ui.AUTHOR_URL or settings.SITE_URL)
+    left, right = st.columns(2)
+    left.download_button("⬇️ Download this chat", page, file_name="chat-with-your-files.html",
+                         mime="text/html", use_container_width=True,
+                         on_click=stats.record, args=("download",),
+                         help="A web page with the answers and charts. Open it and use "
+                              "Print → Save as PDF for a PDF.")
+    right.link_button("🔗 Share this app on LinkedIn",
+                      "https://www.linkedin.com/sharing/share-offsite/?url="
+                      + urllib.parse.quote(settings.SITE_URL, safe=""),
+                      use_container_width=True)
 
 
 def quota_note(who):
@@ -297,7 +329,11 @@ def check_quota(who) -> str | None:
 
 
 def main():
+    if settings.STATS_KEY and st.query_params.get("stats") == settings.STATS_KEY:
+        stats.render()
+        return
     init_state()
+    stats.record_once_per_session("visit")
     if settings.FILE_RETENTION_HOURS > 0:
         sweep_old_files(settings.FILE_RETENTION_HOURS)
     client, who = pick_client()
@@ -327,19 +363,23 @@ def main():
             with mid:
                 file_picker(client)
         if client is not None and not ss.loaded:
-            st.markdown('<div class="fc-section">No file handy? Try it on a sample '
-                        'coffee shop sales sheet.</div>', unsafe_allow_html=True)
-            _, mid, _ = st.columns([1, 1, 1])
-            if mid.button("☕ Try it with sample data", type="primary",
-                          use_container_width=True):
-                with open(ui.SAMPLE_PATH, "rb") as fh:
-                    data = fh.read()
-                add_file(client, ui.SAMPLE_NAME, data, len(data))
-                st.rerun()
+            st.markdown('<div class="fc-section">No file handy? Try a sample '
+                        '(made-up data):</div>', unsafe_allow_html=True)
+            cols = st.columns(len(ui.SAMPLES))
+            for col, smp in zip(cols, ui.SAMPLES):
+                if col.button(smp["label"], key=f"sample_{smp['key']}", type="primary",
+                              use_container_width=True):
+                    with open(smp["path"], "rb") as fh:
+                        data = fh.read()
+                    add_file(client, os.path.basename(smp["path"]), data, len(data),
+                             sample=True)
+                    ss.prompt_key = smp["key"]
+                    stats.record(f"sample:{smp['key']}")
+                    st.rerun()
         elif client is not None:
             st.markdown('<div class="fc-section">Try asking</div>', unsafe_allow_html=True)
-            prompts = (ui.SAMPLE_PROMPTS if ui.SAMPLE_NAME in ss.loaded
-                       else ui.GENERIC_PROMPTS)
+            chosen = next((x for x in ui.SAMPLES if x["key"] == ss.get("prompt_key")), None)
+            prompts = chosen["prompts"] if chosen else ui.GENERIC_PROMPTS
             clicked = ui.prompt_buttons(prompts, "suggest")
             if clicked:
                 ss.queued = clicked
@@ -364,6 +404,7 @@ def main():
     quota_note(who)
 
     if not question:
+        chat_footer()
         return
     blocked = check_quota(who)
     if blocked:
@@ -424,6 +465,8 @@ def main():
         images = show_images(client, file_ids)
         show_sources(sources)
     ss.chat.append(("assistant", answer, images, sources))
+    stats.record("question")
+    chat_footer()
 
 
 main()

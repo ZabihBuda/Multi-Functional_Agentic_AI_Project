@@ -105,3 +105,11 @@ The app is a plain Streamlit app, so it also runs on Hugging Face Spaces
 (Streamlit SDK), Render, Railway or any Docker host. Set the same values as
 environment variables there, and run
 `streamlit run app.py --server.port $PORT --server.address 0.0.0.0`.
+
+## Private usage stats
+
+Add `STATS_KEY = "some-long-random-word"` to the app's Secrets, then open
+`<your site>/?stats=some-long-random-word` to see visits, questions answered,
+samples tried, uploads and chat downloads, by day. Counts reset when Streamlit
+restarts the server, so they cover "since the last restart". For viewer
+numbers over longer periods, also use Manage app → Analytics.
