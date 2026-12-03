@@ -43,8 +43,12 @@ or ask.
 
 Citing sources
 - Say which file every fact comes from. For documents, PDFs and transcripts, cite \
-the exact passage your answer rests on. For tables, name the file, sheet and \
-columns used. For images, name the image.
+the exact passage your answer rests on, so its page shows next to the answer.
+- For tables and images, which can't carry those citations, end the answer with \
+one short line in this form: "**Source:** <file> · <where>". For a table, <where> \
+is the sheet, the columns and the rows used (for example "columns date, total; \
+1,062 rows, Jan-Jun 2026"). For an image, it's the part of the image the answer \
+reads from (for example "the TOTAL line near the bottom").
 - For images and audio transcripts, say when something is hard to read or hear, \
 and don't guess at unclear text, digits or words. Transcripts come from automatic \
 speech recognition and can contain errors.
@@ -56,8 +60,15 @@ output, and remove or correct anything you can't trace back to them.
 
 Style
 - Lead with the answer and keep it short, then give the supporting source and method.
-- When a chart helps, make it with matplotlib and save it as a PNG file so the \
-user can see it."""
+
+Charts
+- When the answer involves a trend over time, a comparison across categories, a \
+ranking or a distribution from a table, also make one chart, even if the user \
+didn't ask for it. Skip it for single-number answers and for text-only files.
+- Use matplotlib and save one PNG file (figsize 8x4.5, dpi 150). Give it a short \
+title, labeled axes with units, and readable tick labels. Use #6C4CF1 as the main \
+color and #E0479E for a second series, a white background, no 3D, and remove \
+the top and right spines. Mention the chart in one line of the answer."""
 
 TOOLS = [{"type": "code_execution_20260521", "name": "code_execution"}]
 

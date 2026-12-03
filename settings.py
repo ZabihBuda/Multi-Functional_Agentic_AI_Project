@@ -75,3 +75,13 @@ FILE_RETENTION_HOURS = _int("FILE_RETENTION_HOURS", 0)  # 0 = sweep off
 # Model and effort, overridable without code changes.
 MODEL = _get("CLAUDE_MODEL", "claude-opus-5-5")
 EFFORT = _get("CLAUDE_EFFORT", "high")
+
+# The public address, used in share links and downloaded chats.
+SITE_URL = _get("SITE_URL",
+                "https://multi-functionalagenticaiproject-m38ddregsfkwmyym3c3hmx.streamlit.app/")
+
+# Private usage stats page at <site>/?stats=<STATS_KEY>. Empty = page off.
+STATS_KEY = _get("STATS_KEY").strip()
+
+# Show the "Need this for your business?" card after this many questions (0 = never).
+HIRE_CARD_AFTER = _int("HIRE_CARD_AFTER", 3)
