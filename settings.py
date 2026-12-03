@@ -82,7 +82,7 @@ EFFORT = _get("CLAUDE_EFFORT", "high")
 
 # The public address, used in share links and downloaded chats.
 SITE_URL = _get("SITE_URL",
-                "https://multi-functionalagenticaiproject-m38ddregsfkwmyym3c3hmx.streamlit.app/")
+                "https://multi-agents-ai.streamlit.app/")
 
 # Private usage stats page at <site>/?stats=<STATS_KEY>. Empty = page off.
 # Read on each request (not once at import) so a key added in the Secrets box
