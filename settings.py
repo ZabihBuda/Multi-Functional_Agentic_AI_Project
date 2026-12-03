@@ -81,7 +81,10 @@ SITE_URL = _get("SITE_URL",
                 "https://multi-functionalagenticaiproject-m38ddregsfkwmyym3c3hmx.streamlit.app/")
 
 # Private usage stats page at <site>/?stats=<STATS_KEY>. Empty = page off.
-STATS_KEY = _get("STATS_KEY").strip()
+# Read on each request (not once at import) so a key added in the Secrets box
+# works without rebooting the app.
+def stats_key() -> str:
+    return _get("STATS_KEY").strip()
 
 # Show the "Need this for your business?" card after this many questions (0 = never).
 HIRE_CARD_AFTER = _int("HIRE_CARD_AFTER", 3)
