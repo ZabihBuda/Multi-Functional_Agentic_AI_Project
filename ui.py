@@ -39,6 +39,30 @@ GITHUB_URL = "https://github.com/ZabihBuda"  # leave empty to hide the GitHub li
 
 AVATARS = {"user": "🙂", "assistant": "✨"}
 
+# Shown when two or more files are loaded.
+COMPARE_PROMPTS = [
+    "What are the key differences between these files?",
+    "Compare these files side by side in a table",
+    "Which file shows better results, and why?",
+    "What appears in one file but not the other?",
+]
+
+# Answer languages offered in the picker. "Auto" answers in the question's language.
+LANGUAGES = ["Auto (same as my question)", "English", "Français", "Español", "Deutsch",
+             "Português", "Italiano", "فارسی (Persian)", "دری (Dari)", "پښتو (Pashto)",
+             "العربية (Arabic)", "اردو (Urdu)", "हिन्दी (Hindi)", "Türkçe", "Русский",
+             "Українська", "中文", "日本語", "한국어"]
+
+# "Built for business" use cases on the landing page.
+USE_CASES = [
+    ("💼", "Finance reports", "Ask about budgets, invoices and P&L sheets in plain "
+     "English. Get totals, variances and charts that are calculated, not guessed."),
+    ("🧑‍💼", "HR policies", "Give your team instant, cited answers from handbooks, "
+     "contracts and policy PDFs, so HR stops answering the same questions."),
+    ("📈", "Sales data", "Find top customers, slow months and trends in your CRM "
+     "exports, then share a chart with the team in one click."),
+]
+
 # Shown once the visitor has loaded files of their own.
 GENERIC_PROMPTS = [
     "Summarize these files in 5 bullet points",
@@ -209,10 +233,28 @@ CSS = """
 /* Share row link buttons match the theme. */
 .stLinkButton a, .stDownloadButton button { border-radius: 999px !important; }
 
+/* ---------- built for business ---------- */
+.fc-biz-head { text-align: center; margin: 2.2rem 0 .3rem; }
+.fc-biz-head h2 { font-size: 1.6rem; font-weight: 800; letter-spacing: -.02em; color: var(--fc-ink); margin: 0; padding: 0; }
+.fc-biz-head p { color: var(--fc-muted); margin: .3rem 0 0; }
+.fc-biz {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1rem 0 .4rem;
+}
+.fc-biz .fc-card { display: flex; flex-direction: column; }
+.fc-biz .fc-card p { flex: 1; }
+.fc-book {
+  display: inline-block; align-self: flex-start; margin-top: .4rem; padding: .45rem 1rem;
+  border-radius: 999px; font-weight: 700; font-size: .88rem; text-decoration: none !important;
+  color: #fff !important; background: linear-gradient(90deg, var(--fc-accent), var(--fc-accent-2));
+}
+
+/* Right-to-left scripts (Persian, Arabic, Urdu, Pashto) lay out correctly. */
+[data-testid="stChatMessage"] p, [data-testid="stChatMessage"] li { unicode-bidi: plaintext; text-align: start; }
+
 @media (max-width: 640px) {
   .block-container { padding-left: 1rem; padding-right: 1rem; padding-top: 1rem; }
   .fc-arrow { display: none; }
-  .fc-grid { grid-template-columns: 1fr; }
+  .fc-grid, .fc-biz { grid-template-columns: 1fr; }
   .fc-mini { flex-wrap: wrap; }
   .fc-mini b { font-size: 1.1rem; }
   .fc-credit { margin-left: 0; width: 100%; font-size: .8rem; }
@@ -234,6 +276,12 @@ FEATURES = [
     ("📈", "Charts on demand", "Ask for a chart and get one back, built from your "
      "own data and ready to download.",
      "“Plot sales by region as a bar chart”"),
+    ("⚖️", "Compare files", "Upload two versions of a contract, report or price list "
+     "and see what changed, side by side.",
+     "“What changed between these two contracts?”"),
+    ("🎙️", "Meeting recordings", "Upload a short recording and get a summary, decisions "
+     "and action items, in any language.",
+     "“List the action items and who owns them”"),
 ]
 
 
@@ -256,12 +304,12 @@ def hero(free_questions: int):
 """, unsafe_allow_html=True)
 
 
-def features():
+def features(allow_audio: bool = True):
     """Feature cards and the how-it-works strip, shown below the upload box."""
     cards = "".join(
         f'<div class="fc-card"><div class="fc-icon">{icon}</div><h3>{title}</h3>'
         f'<p>{body}</p><p class="fc-eg">{eg}</p></div>'
-        for icon, title, body, eg in FEATURES)
+        for icon, title, body, eg in FEATURES if allow_audio or title != "Meeting recordings")
     st.markdown(f"""
 <div class="fc-grid">{cards}</div>
 <div class="fc-section">How it works</div>
@@ -316,6 +364,18 @@ def sources_strip(sources):
         for s in sources)
     st.markdown(f'<div class="fc-src"><span class="fc-src-lbl">📎 Sources</span>{chips}</div>',
                 unsafe_allow_html=True)
+
+
+def business(book_url: str):
+    cards = "".join(
+        f'<div class="fc-card"><div class="fc-icon">{icon}</div><h3>{title}</h3>'
+        f'<p>{body}</p><a class="fc-book" href="{html.escape(book_url)}" target="_blank" '
+        f'rel="noopener">📅 Book a call</a></div>'
+        for icon, title, body in USE_CASES)
+    st.markdown(f"""
+<div class="fc-biz-head"><h2>Built for business</h2>
+<p>I set up private versions of this for teams, on their own documents and data.</p></div>
+<div class="fc-biz">{cards}</div>""", unsafe_allow_html=True)
 
 
 def hire_card():
