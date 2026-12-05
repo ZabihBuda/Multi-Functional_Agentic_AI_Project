@@ -36,6 +36,7 @@ SAMPLES = [
 AUTHOR_NAME = "Zabih Buda"
 AUTHOR_URL = "https://www.linkedin.com/in/zabih-ai/"  # LinkedIn; leave empty for no link
 GITHUB_URL = "https://github.com/ZabihBuda"  # leave empty to hide the GitHub link
+BIO_URL = "https://zabihbuda.github.io/"  # personal site; leave empty to hide "About me"
 
 AVATARS = {"user": "🙂", "assistant": "✨"}
 
@@ -108,6 +109,9 @@ CSS = """
 .fc-credit b { font-size: inherit !important; }
 .fc-pill, .fc-credit { display: inline-flex; align-items: center; }
 .fc-pill a, .fc-credit a { display: inline-flex; align-items: center; }
+.fc-pill, .fc-credit { flex-wrap: wrap; row-gap: .15rem; }
+.fc-pill { justify-content: center; }
+.fc-pill a, .fc-credit a, .fc-pill b { white-space: nowrap; }
 .fc-in { vertical-align: middle !important; }
 .fc-sep { opacity: .45; margin: 0 .45rem; }
 .fc-gh { display: inline-flex; align-items: center; gap: .3rem; }
@@ -335,7 +339,7 @@ GITHUB_ICON = ('<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0
 
 
 def credit(css_class: str, prefix: str) -> str:
-    """'Built by <name>' linking to LinkedIn, plus a GitHub link when set."""
+    """'Built by <name>' linking to LinkedIn, plus GitHub and "About me" links when set."""
     name = f"<b>{AUTHOR_NAME}</b>"
     if AUTHOR_URL:
         name = (f'<a href="{AUTHOR_URL}" target="_blank" rel="noopener" title="LinkedIn">'
@@ -344,6 +348,9 @@ def credit(css_class: str, prefix: str) -> str:
     if GITHUB_URL:
         gh = (f'<span class="fc-sep">·</span><a class="fc-gh" href="{GITHUB_URL}" '
               f'target="_blank" rel="noopener" title="GitHub">{GITHUB_ICON}GitHub</a>')
+    if BIO_URL:
+        gh += (f'<span class="fc-sep">·</span><a class="fc-gh" href="{BIO_URL}" '
+               f'target="_blank" rel="noopener" title="About {AUTHOR_NAME}">👤 About me</a>')
     # &nbsp; keeps the space before the name inside the flex layout.
     return f'<span class="{css_class}">{prefix.rstrip()}&nbsp;{name}{gh}</span>'
 
@@ -385,6 +392,9 @@ def hire_card():
     if GITHUB_URL:
         links += (f'<a class="fc-ghost" href="{GITHUB_URL}" target="_blank" rel="noopener">'
                   'See my work on GitHub</a>')
+    if BIO_URL:
+        links += (f'<a class="fc-ghost" href="{BIO_URL}" target="_blank" rel="noopener">'
+                  'About me</a>')
     st.markdown(f"""
 <div class="fc-hire">
   <h3>Need this for your business?</h3>
