@@ -338,19 +338,32 @@ GITHUB_ICON = ('<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0
                '</svg>')
 
 
+
+# In-app browsers (LinkedIn, Facebook, Instagram...) ignore links that open a new
+# tab, so there links open in the same tab instead.
+IN_APP_MARKERS = ("LinkedInApp", "FBAN", "FBAV", "FB_IAB", "Instagram", "Twitter", "Line/", "MicroMessenger")
+
+
+def link_target() -> str:
+    try:
+        ua = st.context.headers.get("User-Agent", "") or ""
+    except Exception:
+        ua = ""
+    return "_top" if any(m in ua for m in IN_APP_MARKERS) else "_blank"
+
 def credit(css_class: str, prefix: str) -> str:
     """'Built by <name>' linking to LinkedIn, plus GitHub and "About me" links when set."""
     name = f"<b>{AUTHOR_NAME}</b>"
     if AUTHOR_URL:
-        name = (f'<a href="{AUTHOR_URL}" target="_blank" rel="noopener" title="LinkedIn">'
+        name = (f'<a href="{AUTHOR_URL}" target="{link_target()}" rel="noopener" title="LinkedIn">'
                 f'{name}<span class="fc-in">in</span></a>')
     gh = ""
     if GITHUB_URL:
         gh = (f'<span class="fc-sep">·</span><a class="fc-gh" href="{GITHUB_URL}" '
-              f'target="_blank" rel="noopener" title="GitHub">{GITHUB_ICON}GitHub</a>')
+              f'target="{link_target()}" rel="noopener" title="GitHub">{GITHUB_ICON}GitHub</a>')
     if BIO_URL:
         gh += (f'<span class="fc-sep">·</span><a class="fc-gh" href="{BIO_URL}" '
-               f'target="_blank" rel="noopener" title="About {AUTHOR_NAME}">👤 About me</a>')
+               f'target="{link_target()}" rel="noopener" title="About {AUTHOR_NAME}">👤 About me</a>')
     # &nbsp; keeps the space before the name inside the flex layout.
     return f'<span class="{css_class}">{prefix.rstrip()}&nbsp;{name}{gh}</span>'
 
@@ -376,7 +389,7 @@ def sources_strip(sources):
 def business(book_url: str):
     cards = "".join(
         f'<div class="fc-card"><div class="fc-icon">{icon}</div><h3>{title}</h3>'
-        f'<p>{body}</p><a class="fc-book" href="{html.escape(book_url)}" target="_blank" '
+        f'<p>{body}</p><a class="fc-book" href="{html.escape(book_url)}" target="{link_target()}" '
         f'rel="noopener">📅 Book a call</a></div>'
         for icon, title, body in USE_CASES)
     st.markdown(f"""
@@ -388,12 +401,12 @@ def business(book_url: str):
 def hire_card():
     links = ""
     if AUTHOR_URL:
-        links += f'<a href="{AUTHOR_URL}" target="_blank" rel="noopener">💬 Message me on LinkedIn</a>'
+        links += f'<a href="{AUTHOR_URL}" target="{link_target()}" rel="noopener">💬 Message me on LinkedIn</a>'
     if GITHUB_URL:
-        links += (f'<a class="fc-ghost" href="{GITHUB_URL}" target="_blank" rel="noopener">'
+        links += (f'<a class="fc-ghost" href="{GITHUB_URL}" target="{link_target()}" rel="noopener">'
                   'See my work on GitHub</a>')
     if BIO_URL:
-        links += (f'<a class="fc-ghost" href="{BIO_URL}" target="_blank" rel="noopener">'
+        links += (f'<a class="fc-ghost" href="{BIO_URL}" target="{link_target()}" rel="noopener">'
                   'About me</a>')
     st.markdown(f"""
 <div class="fc-hire">
